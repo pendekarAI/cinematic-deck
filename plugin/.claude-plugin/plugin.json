@@ -1,7 +1,7 @@
 {
   "name": "cinematic-deck-by-megabagus",
-  "description": "Ubah PPTX, PDF, outline, atau topik menjadi presentasi sinematik layar penuh dalam satu file HTML: sampul bergerak, angka yang menghitung, grafik yang tumbuh, transisi pecah kaca/terbakar/hiperspasi, catatan pembicara, dan mode edit tanpa coding.",
-  "version": "1.1.0",
+  "description": "Ubah PPTX, PDF, outline, atau topik menjadi presentasi sinematik layar penuh dalam satu file HTML: sampul bergerak, angka yang menghitung, grafik yang tumbuh, 30+ transisi & efek sinematik (pecah kaca, film terbakar, papan bandara, neon, letterbox, kilau lensa), catatan pembicara, dan mode edit tanpa coding.",
+  "version": "1.2.0",
   "author": { "name": "Mega Bagus Herlambang (megabagus)", "url": "https://github.com/pendekarAI" },
   "homepage": "https://github.com/pendekarAI/cinematic-deck",
   "repository": "https://github.com/pendekarAI/cinematic-deck",

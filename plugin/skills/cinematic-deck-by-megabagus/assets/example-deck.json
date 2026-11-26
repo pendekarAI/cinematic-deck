@@ -10,6 +10,9 @@
    "title": "Sampul",
    "recipe": "cover",
    "art": "orbit",
+   "fx": {
+    "flare": true
+   },
    "kicker": "Contoh deck · Cinematic Deck",
    "headline": "Slide yang **tidak** membosankan",
    "subtitle": "Satu ide per layar, data yang bergerak, dan transisi yang punya arti.",
@@ -23,11 +26,12 @@
    "id": "momen",
    "title": "Satu momen",
    "recipe": "statement",
-   "enter": "burn",
+   "enter": "filmburn",
    "bg": "aurora",
-   "textfx": "scramble",
+   "textfx": "flap",
    "fx": {
-    "marquee": "MOMEN"
+    "marquee": "MOMEN",
+    "letterbox": true
    },
    "lines": [
     "Tidak ada yang ingat **bullet point**.",
@@ -42,7 +46,7 @@
    "id": "angka",
    "title": "Angka",
    "recipe": "counter",
-   "enter": "slam",
+   "enter": "blocks",
    "bg": "dust",
    "kicker": "Contoh data",
    "style": "odometer",
@@ -124,9 +128,12 @@
    "id": "linimasa",
    "title": "Linimasa",
    "recipe": "timeline",
-   "enter": "warp",
+   "enter": "doorway",
    "bg": "stars",
    "warp": 0.02,
+   "fx": {
+    "focus": true
+   },
    "heading": "Bagaimana kita sampai di sini",
    "events": [
     {
@@ -163,6 +170,9 @@
    "recipe": "particles",
    "enter": "shatter",
    "bg": "none",
+   "fx": {
+    "godrays": 0.9
+   },
    "texts": [
     "2025",
     "2026"
@@ -180,7 +190,7 @@
    "id": "skala",
    "title": "Skala",
    "recipe": "scale",
-   "enter": "daybreak",
+   "enter": "clock",
    "bg": "stars",
    "warp": 0.008,
    "by": "radius",
@@ -216,8 +226,9 @@
    "id": "prinsip",
    "title": "Tiga prinsip",
    "recipe": "list",
-   "enter": "cube",
+   "enter": "gridflip",
    "bg": "dust",
+   "textfx": "wave",
    "fx": {
     "tilt": true
    },
@@ -246,7 +257,7 @@
    "id": "beda",
    "title": "Bedanya",
    "recipe": "compare",
-   "enter": "liquid",
+   "enter": "ripple",
    "bg": "solid",
    "palette": "paper",
    "textfx": "marker",
@@ -280,12 +291,13 @@
    "id": "kutipan",
    "title": "Kutipan",
    "recipe": "quote",
-   "enter": "fade",
+   "enter": "dots",
    "bg": "aurora",
    "palette": "ember",
    "textfx": "type",
    "fx": {
-    "lightleak": true
+    "lightleak": true,
+    "weather": "embers"
    },
    "text": "Penonton tidak mengingat apa yang kamu tunjukkan. Mereka mengingat apa yang mereka rasakan saat kamu menunjukkannya.",
    "author": "Prinsip panggung",
@@ -299,9 +311,14 @@
    "id": "tanya",
    "title": "Pertanyaan?",
    "recipe": "cover",
-   "enter": "portal-out",
+   "enter": "melt",
    "art": "orbit",
    "align": "center",
+   "textfx": "neon",
+   "fx": {
+    "weather": "snow",
+    "push": true
+   },
    "headline": "Ada pertanyaan?",
    "subtitle": "Terima kasih.",
    "notes": [

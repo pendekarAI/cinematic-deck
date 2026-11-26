@@ -28,7 +28,24 @@ Kirim PPTX, PDF, outline, catatan rapat, atau cukup topiknya. Claude membaca isi
 <td width="33%"><img src="docs/galeri/transisi-cube.jpg" width="100%" alt="Transisi cube"><br><sub><b>Transisi</b> · cube 3D</sub></td>
 <td width="33%"><img src="docs/galeri/transisi-liquid.jpg" width="100%" alt="Transisi liquid"><br><sub><b>Transisi</b> · liquid (meleleh)</sub></td>
 </tr>
+<tr>
+<td width="33%"><img src="docs/galeri/teks-flap.jpg" width="100%" alt="Teks flap"><br><sub><b>Teks</b> · flap (papan bandara)</sub></td>
+<td width="33%"><img src="docs/galeri/efek-flare.jpg" width="100%" alt="Kilau lensa anamorfik"><br><sub><b>Efek</b> · kilau lensa anamorfik</sub></td>
+<td width="33%"><img src="docs/galeri/transisi-filmburn.jpg" width="100%" alt="Transisi filmburn"><br><sub><b>Transisi</b> · filmburn (film terbakar)</sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/galeri/transisi-doorway.jpg" width="100%" alt="Transisi doorway"><br><sub><b>Transisi</b> · doorway (pintu terbuka)</sub></td>
+<td width="33%"><img src="docs/galeri/transisi-melt.jpg" width="100%" alt="Transisi melt"><br><sub><b>Transisi</b> · melt (kolom meleleh)</sub></td>
+<td width="33%"><img src="docs/galeri/transisi-dots.jpg" width="100%" alt="Transisi dots"><br><sub><b>Transisi</b> · dots (tirai polkadot)</sub></td>
+</tr>
 </table>
+
+**Efek yang tersedia:**
+- **Transisi besar:** shatter, burn, filmburn, glitch, warp, liquid, melt, ripple, gridflip, doorway, cube, blocks, dots, clock.
+- **Transisi klasik:** fade, tear, slam, wash, line, portal, daybreak, fold, flaps.
+- **Efek teks:** shine, scramble, type, glitch, marker, flap, blur, neon, wave.
+- **Efek adegan:** light leak, god rays, kilau lensa anamorfik, letterbox sinemaskop, hujan/salju/bara, kamera maju (push), rack focus, tilt 3D, marquee raksasa, confetti.
+- **Angka & alat presenter:** odometer, lampu sorot. Semua efek bisa dilihat di [katalog efek](plugin/skills/cinematic-deck-by-megabagus/references/effects.md).
 
 ## Cara kerjanya
 
@@ -83,6 +100,7 @@ claude plugin marketplace update megabagus-cinematic-deck
 | A | putar otomatis |
 | M | suara whoosh nyala/mati |
 | . | layar hitam |
+| L | lampu sorot mengikuti mouse |
 | **E** | **mode edit**: klik tulisan, ketik, Ctrl+B untuk warna aksen; tekan E lagi untuk menyimpan file baru |
 | ? | bantuan |
 

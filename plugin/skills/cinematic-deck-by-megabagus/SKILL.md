@@ -1,6 +1,6 @@
 ---
 name: cinematic-deck-by-megabagus
-description: Ubah slide apa pun (PPTX, PDF, outline teks, catatan rapat, atau sekadar topik) menjadi presentasi sinematik layar penuh dalam satu file HTML — gaya "The Last Boring Slide": dibuka dengan sampul sinematik (judul raksasa di atas seni latar bergerak) lalu berlanjut ke adegan dengan tipografi raksasa, angka yang menghitung atau berputar seperti odometer, grafik yang tumbuh lalu "jujur" berubah skala, partikel yang membentuk teks, zoom perbandingan skala, transisi pecah kaca/terbakar/glitch/hiperspasi/meleleh/kubus 3D, teks yang terdekode atau terketik, light leak, confetti, grain film, catatan pembicara dan mode presenter. Gunakan skill ini setiap kali user ingin presentasi yang "spektakuler", "sinematik", "wow", "tidak membosankan", "kayak keynote", ingin "mempercantik/meng-upgrade/mengubah tampilan" slide, atau mengirim file .pptx/.pdf dan ingin hasilnya jauh lebih memukau — walau tidak menyebut kata sinematik. Juga untuk permintaan bahasa Inggris seperti "turn my slides into a stunning cinematic presentation" atau "make this deck look amazing".
+description: Ubah slide apa pun (PPTX, PDF, outline teks, catatan rapat, atau sekadar topik) menjadi presentasi sinematik layar penuh dalam satu file HTML — gaya "The Last Boring Slide": dibuka dengan sampul sinematik (judul raksasa di atas seni latar bergerak) lalu berlanjut ke adegan dengan tipografi raksasa, angka yang menghitung atau berputar seperti odometer, grafik yang tumbuh lalu "jujur" berubah skala, partikel yang membentuk teks, zoom perbandingan skala, transisi pecah kaca/terbakar/film terbakar/glitch/hiperspasi/meleleh/tetesan air/pintu terbuka/ubin membalik/kubus 3D, teks papan bandara/neon/terdekode/terketik, bingkai sinemaskop, kilau lensa anamorfik, berkas cahaya, hujan/salju/bara, light leak, confetti, grain film, catatan pembicara dan mode presenter. Gunakan skill ini setiap kali user ingin presentasi yang "spektakuler", "sinematik", "wow", "tidak membosankan", "kayak keynote", ingin "mempercantik/meng-upgrade/mengubah tampilan" slide, atau mengirim file .pptx/.pdf dan ingin hasilnya jauh lebih memukau — walau tidak menyebut kata sinematik. Juga untuk permintaan bahasa Inggris seperti "turn my slides into a stunning cinematic presentation" atau "make this deck look amazing".
 ---
 
 # Cinematic Deck
@@ -67,7 +67,7 @@ Skema lengkap setiap resep, transisi, latar, dan palet ada di **`references/reci
 - Teks layar: ≤ 12 kata per baris `statement`, ≤ 6 kartu `list`, ≤ 5 poin per sisi `compare`. Tandai 1–3 kata kunci dengan `**tebal**` agar berwarna aksen.
 - `notes` diisi per beat: kalimat yang diucapkan, ditambah arahan panggung dalam kurung, misalnya "(diam dua detik)". Isi sumber yang tidak tampil di layar dipindah ke sini.
 - Ritme: jangan memakai transisi yang sama dua kali berturut-turut (kecuali `fade`). Kira-kira satu dari tiga adegan dibuat tenang. Pakai satu palet utama, ditambah 1–2 adegan berpalet kontras di titik belok cerita.
-- **Efek fantastis** (baca `references/effects.md`): pilih 2–4 momen puncak deck dan beri masing-masing satu efek yang maknanya cocok. Contohnya `burn` untuk transformasi, `shatter` untuk membongkar mitos, `warp` untuk lompatan ke masa depan, `glitch` untuk masalah teknologi, `counter` odometer + `burst` untuk pencapaian, `textfx: scramble` untuk pengungkapan, `lightleak` di sampul. Efek besar di setiap adegan justru terasa murahan; kontras antara adegan tenang dan momen besar itulah yang membuatnya fantastis.
+- **Efek fantastis** (baca `references/effects.md`): pilih 2–4 momen puncak deck dan beri masing-masing satu efek yang maknanya cocok. Contohnya `burn` untuk transformasi, `shatter` untuk membongkar mitos, `warp` untuk lompatan ke masa depan, `glitch` untuk masalah teknologi, `counter` odometer + `burst` untuk pencapaian, `textfx: scramble` untuk pengungkapan, `lightleak` atau `flare` di sampul, `filmburn` untuk flashback, `textfx: flap` untuk jadwal atau destinasi, `letterbox` + `push` di adegan foto. Efek besar di setiap adegan justru terasa murahan; kontras antara adegan tenang dan momen besar itulah yang membuatnya fantastis.
 - Gambar dari PPTX: salin folder `media/` ke sebelah file HTML hasil, lalu rujuk dengan path relatif (`"src": "media/s04_image.png"`).
 
 ### 5. Bangun
@@ -94,7 +94,7 @@ Buka file di browser (pane browser bawaan bisa membuka file lokal), lalu:
 - Sebutkan dengan jujur: data yang kamu ubah urutannya, isi yang dipindah ke catatan, dan angka yang perlu dicek user.
 
 ## Kontrol presenter (sampaikan ke user)
-→ / spasi / klik: lanjut · ←: kembali · **F** layar penuh · **N** catatan pembicara · **P** catatan di jendela kedua · **O** semua adegan · **A** putar otomatis · **M** suara whoosh · **.** layar hitam · **E** mode edit · **?** bantuan. URL `#id-adegan-2` membuka adegan tertentu pada beat ke-2.
+→ / spasi / klik: lanjut · ←: kembali · **F** layar penuh · **N** catatan pembicara · **P** catatan di jendela kedua · **O** semua adegan · **A** putar otomatis · **M** suara whoosh · **.** layar hitam · **L** lampu sorot · **E** mode edit · **?** bantuan. URL `#id-adegan-2` membuka adegan tertentu pada beat ke-2.
 
 ## Mengedit tulisan tanpa coding (sampaikan ke user)
 User awam tidak perlu menyentuh `deck.json`:
@@ -122,4 +122,4 @@ Skill ini dipasang sebagai plugin dari repo [pendekarAI/cinematic-deck](https://
 - `references/recipes.md`: skema semua resep, transisi, latar, dan palet.
 - `references/storytelling.md`: cara menulis ulang slide membosankan menjadi adegan, dengan contoh sebelum/sesudah.
 - `references/custom-scenes.md`: API `Cinema.recipe` untuk adegan khusus.
-- `references/effects.md`: katalog efek fantastis (6 transisi besar, 5 efek teks, light leak, tilt 3D, marquee, confetti, odometer), kapan memakainya, cara memeriksanya, dan sumber risetnya.
+- `references/effects.md`: katalog efek fantastis (14 transisi sinematik, 9 efek teks, 10 efek adegan, odometer, lampu sorot), kapan memakainya, cara memeriksanya, dan sumber risetnya.

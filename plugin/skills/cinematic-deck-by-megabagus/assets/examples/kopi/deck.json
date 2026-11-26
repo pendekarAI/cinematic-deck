@@ -15,7 +15,7 @@
     "captions": ["Satu karung **arabika** · Grade 1 · Produce of Indonesia"],
     "notes": ["Sebenarnya presentasi ini mengikuti satu karung kopi. Arabika, grade 1, netto enam puluh kilo, hasil Indonesia."] },
 
-  { "id": "jalan", "title": "Dari kebun ke cangkir", "recipe": "statement", "enter": "fade", "bg": "aurora", "mode": "stack",
+  { "id": "jalan", "title": "Dari kebun ke cangkir", "recipe": "statement", "enter": "fade", "bg": "aurora", "mode": "stack", "textfx": "blur", "fx": { "push": true },
     "lines": ["Kita ikuti dari **kebun** di lereng gunung…", "…sampai ke **cangkir** di meja Anda."],
     "notes": ["Kita ikuti dari kebun di lereng gunung…", "…sampai ke cangkir di meja Anda."] },
 
@@ -57,7 +57,7 @@
     "lines": ["Mana yang biasa **Anda** minum?"],
     "notes": ["Tanyakan ke audiens: mana yang biasa mereka minum?\n(Tunggu jawaban. Jangan buru-buru lanjut.)"] },
 
-  { "id": "sangrai", "title": "03 · Sangrai", "recipe": "roast", "enter": "burn",
+  { "id": "sangrai", "title": "03 · Sangrai", "recipe": "roast", "enter": "burn", "fx": { "weather": "embers" },
     "kicker": "03 · Sangrai",
     "heading": "Panas mengubah **warna biji**.",
     "marks": [ { "at": 10, "label": "Pengeringan" }, { "at": 36, "label": "Kecokelatan (Maillard)" },

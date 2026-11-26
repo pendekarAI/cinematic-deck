@@ -42,8 +42,8 @@
 | `notes` | string atau array per beat: ucapan + (arahan panggung) |
 | `hold` / `holds` | detik per beat untuk putar otomatis (angka, atau array per beat) |
 | `pages` | array label HUD per beat (mis. `["10³","10⁶"]`), menggantikan "03 / 12" |
-| `fx` | efek adegan: `grain`, `vignette`, `lightleak`, `tilt`, `marquee`, `burst` (lihat effects.md) |
-| `textfx` | efek teks: `scramble`, `type`, `glitch`, `marker`, `shine`, `none` (lihat effects.md) |
+| `fx` | efek adegan: `grain`, `vignette`, `lightleak`, `tilt`, `marquee`, `burst`, `letterbox`, `godrays`, `flare`, `weather`, `push`, `focus` (lihat effects.md) |
+| `textfx` | efek teks: `scramble`, `type`, `glitch`, `marker`, `shine`, `flap`, `blur`, `neon`, `wave`, `none` (lihat effects.md) |
 | `warp` | kecepatan latar `stars`/`grid` (stars: 0.005–0.3; grid: 0.1–1) |
 
 Teks di layar mendukung `**kata**` (warna aksen) dan `\n` (baris baru).
@@ -190,8 +190,16 @@ Atribut beat: `data-b="n"` (muncul di beat n), `data-u="n"` (hilang setelah beat
 | `warp` | lompatan hiperspasi | masa depan, kecepatan, bab baru |
 | `liquid` | meleleh seperti tinta di air | mimpi, ide, transisi emosional |
 | `cube` | kubus 3D berputar | ganti topik/perspektif |
+| `filmburn` | bocoran cahaya film sampai putih | flashback, nostalgia |
+| `melt` | layar meleleh per kolom | runtuhnya cara lama |
+| `ripple` | gelombang tetesan air dari tengah | dampak yang menyebar |
+| `gridflip` | 24 ubin membalik bergelombang | banyak bagian, transformasi bertahap |
+| `doorway` | dua pintu terbuka ke arah penonton | babak baru, peluang |
+| `blocks` | larut kotak-kotak digital | data, teknologi |
+| `dots` | tirai polkadot | ringan, kreatif |
+| `clock` | sapuan jarum jam | waktu, tenggat |
 
-Enam transisi terakhir adalah transisi "besar". Detail, efek teks (`textfx`), efek adegan (`fx`), dan odometer ada di **`references/effects.md`**.
+Mulai dari `shatter` ke bawah adalah transisi "besar". Detail, efek teks (`textfx`), efek adegan (`fx`), dan odometer ada di **`references/effects.md`**.
 Mundur (←) selalu memakai fade cepat. Pengguna dengan *reduced motion* otomatis mendapat fade.
 
 ## 5. Latar (`bg`)

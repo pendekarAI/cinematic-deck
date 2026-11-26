@@ -2,7 +2,7 @@
 
 Semua efek di bawah sudah ada di `assets/engine.html` dan dipanggil dari `deck.json`. Tidak ada library eksternal. Tekniknya dipelajari dari sumber-sumber di bagian akhir, lalu ditulis ulang khusus untuk deck ini.
 
-**Aturan emas:** efek besar terasa fantastis karena **jarang**. Pakai transisi "besar" (`shatter`, `burn`, `glitch`, `warp`, `liquid`) hanya di titik belok cerita, kira-kira 1 dari 3 adegan. Jangan pakai efek besar yang sama dua kali berturut-turut. Validator akan memberi peringatan.
+**Aturan emas:** efek besar terasa fantastis karena **jarang**. Pakai transisi "besar" (`shatter`, `burn`, `glitch`, `warp`, `liquid`, `filmburn`, `melt`, `ripple`, `gridflip`, `doorway`) hanya di titik belok cerita, kira-kira 1 dari 3 adegan. Jangan pakai efek besar yang sama dua kali berturut-turut. Validator akan memberi peringatan.
 
 ## Daftar isi
 1. Transisi besar (`enter`)
@@ -24,6 +24,14 @@ Semua efek di bawah sudah ada di `assets/engine.html` dan dipanggil dari `deck.j
 | `warp` | Lompatan hiperspasi: garis bintang memanjang dari tengah, kilat putih | Masa depan, kecepatan, lompatan skala, masuk ke bab baru | 1,6 dtk |
 | `liquid` | Adegan meleleh seperti tinta di air, lalu adegan baru mengendap jernih | Mimpi, ide, kreativitas, transisi emosional yang lembut | 1,7 dtk |
 | `cube` | Kubus 3D berputar ke sisi berikutnya | Ganti topik atau perspektif ("sisi lain dari…") | 1,25 dtk |
+| `filmburn` | Bocoran cahaya film oranye-putih menyapu layar sampai *overexposed*, lalu adegan baru muncul | Kenangan, "flashback", nostalgia, momen emosional | 1,75 dtk |
+| `melt` | Layar meleleh turun dalam kolom-kolom tidak rata (gaya layar Doom) | Runtuhnya cara lama, krisis, "game over" | 1,6 dtk |
+| `ripple` | Tetesan air: gelombang melingkar mendistorsi layar, adegan baru melebar dari tengah | Dampak menyebar, efek domino, ide yang menular | 1,65 dtk |
+| `gridflip` | Layar terbelah jadi 24 ubin yang membalik satu per satu secara diagonal | Banyak bagian/tim/fitur, transformasi bertahap | 1,5 dtk |
+| `doorway` | Adegan terbelah jadi dua pintu yang terbuka ke arah penonton, cahaya dari celahnya | Membuka peluang, babak baru, "selamat datang di…" | 1,55 dtk |
+| `blocks` | Kotak-kotak acak (dengan piksel warna aksen) melarutkan adegan lama | Data, digital, piksel, teknologi | 1,35 dtk |
+| `dots` | Tirai polkadot: lingkaran tumbuh dari tengah sampai menutup layar | Ringan, kreatif, pop, anak muda | 1,35 dtk |
+| `clock` | Sapuan jarum jam dengan jarum cahaya | Waktu, tenggat, linimasa, "satu tahun kemudian" | 1,45 dtk |
 
 Transisi klasik tetap tersedia: `fade`, `tear`, `slam`, `wash`, `line`, `portal-in`, `portal-out`, `daybreak`, `fold`, `flaps`, `cut` (lihat recipes.md §4).
 Warna bara `burn` bisa diganti per adegan: `"colors":{"burnColor":"#7cf0b5"}`.
@@ -37,6 +45,10 @@ Dipasang per adegan dengan `"textfx": "<nama>"`. Efek berlaku pada teks utama ad
 | `glitch` | Kata muncul dengan RGB split dan irisan, lalu sesekali "berkedut" lagi | Peringatan, disrupsi, tema siber |
 | `marker` | Kata **aksen** disapu stabilo warna aksen | Menekankan kata kunci, slide ringkasan, palet terang |
 | `shine` | Kilau cahaya menyapu judul setiap ~7 detik | Sampul (default di `cover`), judul penutup |
+| `flap` | Papan Solari bandara: setiap huruf berputar acak lalu berhenti di huruf aslinya | Pengumuman, tujuan/destinasi, jadwal, "keberangkatan" |
+| `blur` | Huruf demi huruf muncul dari kabur ke tajam (efek *rack focus*) | Kalimat reflektif, sampul elegan, kutipan |
+| `neon` | Tulisan menyala seperti lampu neon: berkedip saat dinyalakan, lalu sesekali bergetar | Malam, hiburan, energi, kafe/kuliner, penutup yang berkesan |
+| `wave` | Huruf-huruf jatuh dan memantul ke tempatnya | Ceria, edukasi anak, produk konsumen |
 | `none` | Matikan (misalnya `shine` default di cover) | — |
 Satu deck cukup memakai 2–3 jenis efek teks. Efek `scramble`/`type` paling kuat di kalimat ≤ 10 kata.
 
@@ -51,11 +63,24 @@ Satu deck cukup memakai 2–3 jenis efek teks. Efek `scramble`/`type` paling kua
 | `marquee` | Teks raksasa bergaris tepi berjalan pelan di belakang konten | Isi 1–2 kata tema. Opsi `marqueeTop` (px, default 640) dan `marqueeSpeed` (detik per putaran, default 70) |
 | `burst` | Ledakan confetti dari bawah tengah | `true` (= beat pertama) atau daftar beat `[1,3]`. Gunakan `burstDelay` (detik) agar meledak saat angka selesai menghitung. Posisi: `burstX`, `burstY`. **Hanya untuk kabar gembira** (target tercapai, peluncuran, penghargaan) |
 | `grain`, `vignette` | Kekuatan grain film dan vinyet | Angka 0–1 |
+| `letterbox` | Bingkai hitam sinemaskop (2.39:1) meluncur masuk dari atas dan bawah | `true` atau tinggi bar dalam px (default 110). Paling terasa di adegan terang/foto (`image`, `cover`, `quote`). Jangan dipakai di adegan yang punya judul di atas atau catatan di bawah (`list`, `chart`, `timeline`, `compare`) |
+| `godrays` | Berkas cahaya volumetrik yang bergoyang pelan dari satu titik | `true` atau 0–1. Titik asal `raysX`/`raysY` (default kanan atas, di luar layar), warna `raysColor` (default `accent2`) |
+| `flare` | Kilau lensa anamorfik: garis cahaya horizontal panjang dan "hantu" lensa | Posisi `flareX`/`flareY` (default 1380,300), warna `flareColor` (default biru `#5fb8ff`). Cocok untuk sampul, teknologi, masa depan |
+| `weather` | Cuaca partikel di atas adegan: `"rain"` (hujan miring), `"snow"` (salju melayang), `"embers"` (bara api naik berkedip) | Hujan untuk masa sulit, salju untuk akhir tahun/tenang, bara untuk api, energi, sangrai |
+| `push` | Kamera maju sangat pelan (dolly-in) selama adegan tampil | `true` (6%) atau angka, misalnya 0.1. Membuat adegan diam terasa hidup. Bagus untuk `quote`, `statement`, `image` |
+| `focus` | *Rack focus*: latar mulai kabur lalu menajam. `"dof"` membuat latar tetap kabur (depth of field) | `true` atau `"dof"` |
+
+Maksimal 2 overlay cahaya/cuaca (`lightleak`, `godrays`, `flare`, `weather`) per adegan, karena lebih dari itu membuat gambar keruh. Validator akan memberi peringatan.
+
+**Alat presenter:** tekan **L** untuk lampu sorot. Layar menjadi gelap kecuali lingkaran terang yang mengikuti mouse, berguna untuk menunjuk bagian grafik.
 
 ## 4. Penghitung odometer
 Di resep `counter`, tambahkan `"style": "odometer"` (untuk semua item) atau di item tertentu. Setiap digit berputar seperti meteran mekanis dan berhenti satu per satu dengan sedikit pantulan. Paling bagus untuk angka ≤ 7 digit. Kombinasi favorit: `odometer` + `fx.burst` dengan `burstDelay` ≈ 2,1 detik.
 
 ## 5. Resep pemakaian per suasana
+- **Film / dokumenter:** `cover` + `flare`, `letterbox` + `push` di adegan foto, `filmburn` untuk flashback, `textfx: blur` di kalimat reflektif, `weather: rain` di bagian masa sulit.
+- **Perjalanan / pariwisata / acara:** `textfx: flap` untuk destinasi atau jadwal, `doorway` untuk "babak baru", `clock` untuk perpindahan waktu, `godrays` di sampul.
+- **Kuliner / kafe / hiburan malam:** `textfx: neon` di penutup, `weather: embers` untuk api atau sangrai, `dots` untuk transisi yang ringan.
 - **Laporan korporat:** `cover` (wave/orbit) + `lightleak` ringan → `counter` odometer + `burst` untuk pencapaian → `chart` dengan `glitch` sebelum twist → penutup `cover` + `shine`.
 - **Teknologi / startup:** `warp` ke bab masa depan, `textfx: scramble` di klaim utama, `glitch` sekali di slide "masalah", `cube` untuk "sisi lain".
 - **Cerita / edukasi / produk alam:** `cover` ridge + `lightleak`, `burn` di momen transformasi (misal: sangrai, perubahan), `liquid` untuk refleksi, `type` di kutipan.
@@ -79,4 +104,10 @@ Contoh: `?freeze=sangrai,burn,0.45`. Ambil screenshot headless (lihat SKILL.md l
 - Light leak (overlay cahaya film): https://remotion.dev/docs/effects/light-leak
 - Kinetic typography & split text (30–50 ms per huruf terasa mengalir; batasi 2–3 per halaman): https://studiomeyer.io/en/blog/kinetische-typografie · https://webflow.com/blog/web-design-trends-2026
 - Transisi Keynote (Cube untuk ganti topik; sesuaikan transisi dengan tujuan): https://support.apple.com/guide/keynote-ipad/tanff5ae749e/ipados · https://community.jamf.com/tech-thoughts-180/make-your-presentation-move-53408
+- **Paket efek 2** (filmburn, melt, ripple, gridflip, doorway, blocks, dots, clock) diturunkan dari katalog lengkap 125 transisi gl-transitions: *FilmBurn*, *DoomScreenTransition*, *WaterDrop/ripple*, *GridFlip/PuzzleRight*, *doorway*, *BlockDissolve/randomsquares*, *PolkaDotsCurtain*, *Radial*: https://unpkg.com/gl-transitions@1.76.1/skills/gl-transitions/references/catalog.md
+- Transisi Keynote "Doorway" dan "Mosaic flip" (manual Keynote): https://www.manualsdir.com/manuals/548598/apple-keynote-3.html?page=143
+- Papan split-flap / Solari: https://www.clicktorelease.com/blog/split-flap-display.html · https://github.com/baspete/Split-Flap · https://en.wikipedia.org/wiki/Split-flap_display
+- Neon sign (text-shadow berlapis, kedip parsial lebih realistis): https://css-tricks.com/?p=340420 · https://dev.to/amirlotfi/how-to-create-neon-text-using-vanilla-css-19k7
+- Blur reveal per huruf (Codrops, *Blurry Text Reveal*): https://tympanus.net/codrops/2024/04/23/blurry-text-reveal-on-scroll · stagger per huruf: https://tympanus.net/codrops/2020/06/17/making-stagger-reveal-animations-for-text/
+- Letterbox 2.39:1, kilau lensa anamorfik, dan *god rays* (efek kamera sinematik): https://sbox.game/shy/cineshaders · https://www.manula.com/manuals/fxhome/hitfilm-pro/7/en/topic/lights-flares · https://framer.university/blog/how-to-create-an-animated-god-rays-effect-in-framer · efek live di canvas: https://web.dev/articles/manipulating-live-effects
 - FLIP / View Transitions (referensi bila nanti menambah "magic move"): https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/same-document-transitions
