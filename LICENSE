@@ -1,0 +1,61 @@
+Cinematic Deck by Megabagus
+https://github.com/pendekarAI/cinematic-deck
+
+RINGKASAN (Bahasa Indonesia, tidak mengikat; teks yang mengikat ada di bawah)
+
+- Kode (plugin/skills/cinematic-deck-by-megabagus/assets/engine.html,
+  scripts/, examples/**/custom.js, manifest plugin): MIT. Bebas dipakai,
+  diubah, dan dibagikan, termasuk untuk komersial, asal notice hak cipta di
+  file ini ikut.
+- Panduan dan prompt (semua file .md): CC BY-NC 4.0. Bebas dipakai, diubah,
+  dan dibagikan secara non-komersial dengan mencantumkan kredit.
+- Deck yang Anda buat dengan skill ini adalah milik Anda sepenuhnya, termasuk
+  deck komersial dan deck untuk klien (lihat bagian 3).
+- Font tidak disertakan di repo; deck memuatnya dari Google Fonts (SIL OFL 1.1).
+
+------------------------------------------------------------------------------
+
+1. CODE — MIT License
+
+Copyright (c) 2026 Mega Bagus Herlambang (megabagus)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2. GUIDES AND PROMPTS — CC BY-NC 4.0
+
+All Markdown (.md) files in this repository are licensed under the Creative
+Commons Attribution-NonCommercial 4.0 International License. Full text:
+LICENSES/CC-BY-NC-4.0.txt and https://creativecommons.org/licenses/by-nc/4.0/
+Attribution: "Cinematic Deck by Megabagus — https://github.com/pendekarAI/cinematic-deck"
+
+3. YOUR DECKS
+
+Presentations you make with this skill (the generated HTML files, your deck.json
+and your own content) belong to you. You may use them for any purpose, including
+commercial work and client work, without attribution. The engine code embedded
+in each generated deck remains under the MIT license above; keeping this notice
+in the HTML file satisfies it.
+
+4. THIRD-PARTY
+
+Fonts (Unbounded, Geist, Geist Mono, Newsreader) are loaded at runtime from
+Google Fonts under the SIL Open Font License 1.1 (LICENSES/OFL-1.1.txt) and are
+not redistributed here. Effect techniques were studied from the public sources
+listed in plugin/skills/cinematic-deck-by-megabagus/references/effects.md and
+re-implemented; no third-party code is copied.

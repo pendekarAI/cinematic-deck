@@ -1,0 +1,312 @@
+{
+ "title": "Contoh — Slide Terakhir yang Membosankan",
+ "lang": "id",
+ "theme": {
+  "palette": "nocturne"
+ },
+ "scenes": [
+  {
+   "id": "pembuka",
+   "title": "Sampul",
+   "recipe": "cover",
+   "art": "orbit",
+   "kicker": "Contoh deck · Cinematic Deck",
+   "headline": "Slide yang **tidak** membosankan",
+   "subtitle": "Satu ide per layar, data yang bergerak, dan transisi yang punya arti.",
+   "presenter": "Nama Presenter",
+   "date": "2026",
+   "notes": [
+    "Buka dengan tenang. Biarkan sampul bekerja beberapa detik sebelum bicara."
+   ]
+  },
+  {
+   "id": "momen",
+   "title": "Satu momen",
+   "recipe": "statement",
+   "enter": "burn",
+   "bg": "aurora",
+   "textfx": "scramble",
+   "fx": {
+    "marquee": "MOMEN"
+   },
+   "lines": [
+    "Tidak ada yang ingat **bullet point**.",
+    "Orang mengingat **satu momen**."
+   ],
+   "notes": [
+    "Bullet point dilupakan begitu slide berganti.",
+    "Yang tertinggal adalah satu gambar, satu angka, satu kalimat."
+   ]
+  },
+  {
+   "id": "angka",
+   "title": "Angka",
+   "recipe": "counter",
+   "enter": "slam",
+   "bg": "dust",
+   "kicker": "Contoh data",
+   "style": "odometer",
+   "fx": {
+    "burst": [
+     1
+    ],
+    "burstDelay": 2.1
+   },
+   "items": [
+    {
+     "value": 1240,
+     "label": "pelanggan baru kuartal ini",
+     "sub": "Angka ilustrasi untuk demo."
+    },
+    {
+     "value": 38,
+     "suffix": "%",
+     "label": "lebih cepat dari **target**"
+    }
+   ],
+   "notes": [
+    "Sebut angkanya, lalu diam dua detik.",
+    "Ini angka yang ingin mereka bawa pulang."
+   ]
+  },
+  {
+   "id": "grafik",
+   "title": "Grafik jujur",
+   "recipe": "chart",
+   "enter": "glitch",
+   "bg": "grid",
+   "warp": 0.4,
+   "heading": "Pertumbuhan terlihat biasa saja…",
+   "type": "bar",
+   "suffix": " rb",
+   "points": [
+    {
+     "label": "Jan",
+     "value": 12
+    },
+    {
+     "label": "Feb",
+     "value": 14
+    },
+    {
+     "label": "Mar",
+     "value": 15
+    },
+    {
+     "label": "Apr",
+     "value": 19
+    },
+    {
+     "label": "Mei",
+     "value": 22
+    },
+    {
+     "label": "Jun",
+     "value": 26
+    }
+   ],
+   "highlight": "max",
+   "note": "Juni tertinggi — naik sedikit demi sedikit.",
+   "twist": {
+    "label": "Jul",
+    "value": 140,
+    "heading": "…sampai satu bulan mengubah skalanya.",
+    "caption": "Juli: lima kali lipat Juni. (data ilustrasi)"
+   },
+   "notes": [
+    "Ini grafik yang biasa kita lihat.",
+    "Naik pelan.",
+    "Juni tertinggi.",
+    "Lalu Juli datang. Grafik harus menyusut supaya muat."
+   ]
+  },
+  {
+   "id": "linimasa",
+   "title": "Linimasa",
+   "recipe": "timeline",
+   "enter": "warp",
+   "bg": "stars",
+   "warp": 0.02,
+   "heading": "Bagaimana kita sampai di sini",
+   "events": [
+    {
+     "date": "2019",
+     "label": "Ide di atas serbet",
+     "text": "Tiga orang, satu meja kopi."
+    },
+    {
+     "date": "2021",
+     "label": "Produk pertama",
+     "text": "Seratus pengguna awal."
+    },
+    {
+     "date": "2023",
+     "label": "Tumbuh",
+     "text": "Tim jadi empat puluh orang."
+    },
+    {
+     "date": "2025",
+     "label": "**Hari ini**",
+     "text": "Dan baru permulaan."
+    }
+   ],
+   "notes": [
+    "Mulai dari serbet.",
+    "Produk pertama.",
+    "Tumbuh.",
+    "Hari ini."
+   ]
+  },
+  {
+   "id": "tahun",
+   "title": "Tahun",
+   "recipe": "particles",
+   "enter": "shatter",
+   "bg": "none",
+   "texts": [
+    "2025",
+    "2026"
+   ],
+   "captions": [
+    "Tahun kita belajar.",
+    "Tahun kita **melompat**."
+   ],
+   "notes": [
+    "Partikel membentuk tahun ini.",
+    "Lalu berubah jadi tahun depan."
+   ]
+  },
+  {
+   "id": "skala",
+   "title": "Skala",
+   "recipe": "scale",
+   "enter": "daybreak",
+   "bg": "stars",
+   "warp": 0.008,
+   "by": "radius",
+   "unit": " km",
+   "items": [
+    {
+     "label": "Bulan",
+     "value": 1737,
+     "note": "Jari-jari rata-rata."
+    },
+    {
+     "label": "Bumi",
+     "value": 6371
+    },
+    {
+     "label": "Jupiter",
+     "value": 69911
+    },
+    {
+     "label": "Matahari",
+     "value": 696340,
+     "note": "Lebih dari seratus kali jari-jari Bumi."
+    }
+   ],
+   "notes": [
+    "Bulan.",
+    "Bumi.",
+    "Jupiter.",
+    "Matahari. Perbandingan skala bekerja lewat zoom-out."
+   ]
+  },
+  {
+   "id": "prinsip",
+   "title": "Tiga prinsip",
+   "recipe": "list",
+   "enter": "cube",
+   "bg": "dust",
+   "fx": {
+    "tilt": true
+   },
+   "heading": "Tiga prinsip adegan sinematik",
+   "items": [
+    {
+     "title": "Satu ide per layar",
+     "text": "Sisanya pindah ke catatan pembicara."
+    },
+    {
+     "title": "Gerak punya arti",
+     "text": "Transisi menandai perubahan, bukan hiasan."
+    },
+    {
+     "title": "Angka jadi adegan",
+     "text": "Data diperlihatkan tumbuh, bukan ditempel."
+    }
+   ],
+   "notes": [
+    "Pertama.",
+    "Kedua.",
+    "Ketiga."
+   ]
+  },
+  {
+   "id": "beda",
+   "title": "Bedanya",
+   "recipe": "compare",
+   "enter": "liquid",
+   "bg": "solid",
+   "palette": "paper",
+   "textfx": "marker",
+   "heading": "Slide biasa vs adegan",
+   "left": {
+    "tag": "Sebelum",
+    "title": "Slide",
+    "points": [
+     "Judul + 6 bullet",
+     "Semua muncul sekaligus",
+     "Dibaca, bukan dirasakan"
+    ]
+   },
+   "right": {
+    "tag": "Sesudah",
+    "title": "Adegan",
+    "points": [
+     "Satu kalimat besar",
+     "Muncul per ketukan",
+     "Diingat"
+    ]
+   },
+   "verdict": "Isi sama. **Pengalaman** berbeda.",
+   "notes": [
+    "Kiri: cara lama.",
+    "Kanan: cara baru.",
+    "Isinya sama persis."
+   ]
+  },
+  {
+   "id": "kutipan",
+   "title": "Kutipan",
+   "recipe": "quote",
+   "enter": "fade",
+   "bg": "aurora",
+   "palette": "ember",
+   "textfx": "type",
+   "fx": {
+    "lightleak": true
+   },
+   "text": "Penonton tidak mengingat apa yang kamu tunjukkan. Mereka mengingat apa yang mereka rasakan saat kamu menunjukkannya.",
+   "author": "Prinsip panggung",
+   "role": "bukan kutipan tokoh — contoh format",
+   "notes": [
+    "Bacakan pelan.",
+    "Biarkan menggantung."
+   ]
+  },
+  {
+   "id": "tanya",
+   "title": "Pertanyaan?",
+   "recipe": "cover",
+   "enter": "portal-out",
+   "art": "orbit",
+   "align": "center",
+   "headline": "Ada pertanyaan?",
+   "subtitle": "Terima kasih.",
+   "notes": [
+    "Sampul yang sama menutup deck: bingkai pembuka dan penutup. Buka sesi tanya jawab."
+   ]
+  }
+ ]
+}

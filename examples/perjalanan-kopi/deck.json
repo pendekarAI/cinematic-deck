@@ -1,0 +1,88 @@
+{
+ "title": "Perjalanan Secangkir Kopi",
+ "lang": "id",
+ "theme": { "palette": "ember", "colors": { "accent": "#e0614f", "accent2": "#d9b26a" } },
+ "scenes": [
+  { "id": "pembuka", "title": "Sampul", "recipe": "cover", "art": "ridge", "fx": { "lightleak": 0.8 },
+    "kicker": "Presentasi contoh · Kebun · Pasca-panen · Sangrai",
+    "headline": "Perjalanan Secangkir **Kopi**",
+    "subtitle": "Dari kebun di lereng gunung sampai ke cangkir di meja Anda.",
+    "presenter": "[Nama Anda]", "date": "Produce of Indonesia",
+    "notes": ["Selamat datang. Presentasi ini mengikuti satu karung kopi dari kebun sampai cangkir.\n(Biarkan sampul tampil beberapa detik sebelum mulai bicara.)"] },
+
+  { "id": "karung", "title": "Satu karung", "recipe": "particles", "enter": "warp",
+    "texts": ["60 KG"],
+    "captions": ["Satu karung **arabika** · Grade 1 · Produce of Indonesia"],
+    "notes": ["Sebenarnya presentasi ini mengikuti satu karung kopi. Arabika, grade 1, netto enam puluh kilo, hasil Indonesia."] },
+
+  { "id": "jalan", "title": "Dari kebun ke cangkir", "recipe": "statement", "enter": "fade", "bg": "aurora", "mode": "stack",
+    "lines": ["Kita ikuti dari **kebun** di lereng gunung…", "…sampai ke **cangkir** di meja Anda."],
+    "notes": ["Kita ikuti dari kebun di lereng gunung…", "…sampai ke cangkir di meja Anda."] },
+
+  { "id": "kebun", "title": "01 · Kebun", "recipe": "altitude", "enter": "wash", "palette": "forest",
+    "colors": { "accent": "#e0614f", "accent2": "#a8e6a1" },
+    "kicker": "01 · Kebun",
+    "heading": "Arabika suka udara sejuk di atas **1.000 mdpl**.",
+    "zoneLabel": "Zona arabika (di atas 1.000 mdpl)",
+    "pickLabel": "**Petik merah**: hanya buah yang sudah merah matang",
+    "notes": [
+      "Arabika suka udara sejuk. Ini profil gunungnya, dari nol sampai dua ribu meter.",
+      "(Tunjuk garis putus-putus.) Di atas seribu meter di atas permukaan laut: itulah wilayah arabika.",
+      "Titik merah adalah buah yang siap dipetik. Hanya yang sudah merah matang."
+    ] },
+
+  { "id": "lambat", "title": "Kenapa tinggi", "recipe": "statement", "enter": "fade", "palette": "forest", "bg": "dust", "mode": "stack",
+    "colors": { "accent": "#a8e6a1" },
+    "lines": ["Di atas, buah matang **lebih lambat**.", "Rasanya sempat berkembang **lebih kompleks**."],
+    "notes": ["Di dataran tinggi buah matang lebih lambat…", "…sehingga rasanya sempat berkembang lebih kompleks."] },
+
+  { "id": "pascapanen", "title": "02 · Pasca-panen", "recipe": "list", "enter": "cube", "bg": "dust", "fx": { "tilt": true },
+    "kicker": "02 · Pasca-panen",
+    "heading": "Empat cara buah menjadi biji",
+    "columns": 2,
+    "items": [
+      { "title": "Natural", "text": "Buah dijemur utuh bersama kulitnya sampai kering.\n**Rasa:** buah lebih menonjol, body tebal." },
+      { "title": "Washed", "text": "Kulit dan lendir dibuang, biji difermentasi, lalu dicuci bersih.\n**Rasa:** bersih, asam lebih terang." },
+      { "title": "Honey", "text": "Kulit dibuang, sebagian lendir dibiarkan menempel saat dijemur.\n**Rasa:** manis, di antara natural dan washed." },
+      { "title": "Giling basah", "text": "Kulit tanduk dikupas saat biji masih basah. Banyak dipakai di Sumatra.\n**Rasa:** body tebal, rempah dan tanah." }
+    ],
+    "notes": [
+      "Natural: buah dijemur utuh bersama kulitnya. Rasa buahnya menonjol, body tebal.",
+      "Washed: kulit dan lendir dibuang, difermentasi, dicuci. Bersih, asamnya terang.",
+      "Honey: sebagian lendir dibiarkan menempel. Manis, di antara natural dan washed.",
+      "Giling basah: kulit tanduk dikupas saat biji masih basah, banyak di Sumatra. Body tebal, rempah dan tanah."
+    ] },
+
+  { "id": "tanya", "title": "Pertanyaan ke audiens", "recipe": "statement", "enter": "slam", "bg": "aurora", "align": "center", "textfx": "marker",
+    "lines": ["Mana yang biasa **Anda** minum?"],
+    "notes": ["Tanyakan ke audiens: mana yang biasa mereka minum?\n(Tunggu jawaban. Jangan buru-buru lanjut.)"] },
+
+  { "id": "sangrai", "title": "03 · Sangrai", "recipe": "roast", "enter": "burn",
+    "kicker": "03 · Sangrai",
+    "heading": "Panas mengubah **warna biji**.",
+    "marks": [ { "at": 10, "label": "Pengeringan" }, { "at": 36, "label": "Kecokelatan (Maillard)" },
+               { "at": 62, "label": "First crack" }, { "at": 86, "label": "Second crack" } ],
+    "zones": [ { "at": 61, "w": 11, "label": "Light" }, { "at": 73, "w": 11, "label": "Medium" }, { "at": 85, "w": 15, "label": "Dark" } ],
+    "closing": "Makin lama disangrai, rasa **asam turun** dan rasa **pahit-karamel naik**.",
+    "stops": [[0.0,"#9aa57a"],[0.1,"#b1ac74"],[0.2,"#c8b36e"],[0.3,"#c3a05d"],[0.4,"#b68749"],[0.5,"#a06a38"],[0.6,"#804b29"],[0.7,"#653921"],[0.8,"#4a2a1a"],[0.9,"#321e13"],[1.0,"#1a110c"]],
+    "notes": [
+      "Ikuti bar dari kiri ke kanan. Pertama, pengeringan: biji masih hijau.",
+      "Lalu kecokelatan, reaksi Maillard.",
+      "First crack: bunyi letupan pertama biji saat sangrai.",
+      "Second crack: letupan kedua.",
+      "Dari situ tingkat sangrainya: light, medium, dark.",
+      "Makin lama disangrai, rasa asam turun dan rasa pahit-karamel naik."
+    ] },
+
+  { "id": "seduh", "title": "Siap diseduh", "recipe": "stamp", "enter": "line",
+    "text": "Siap **diseduh**.",
+    "stamp": "LOLOS CUPPING", "stampSub": "[TANGGAL]",
+    "notes": ["Dan sampailah ia di cangkir: siap diseduh.", "(Stempel muncul.) Lolos cupping.\n(Ganti [TANGGAL] dengan tanggal Anda.)"] },
+
+  { "id": "penutup", "title": "Terima kasih", "recipe": "cover", "enter": "portal-out", "art": "ridge", "align": "center", "fx": { "lightleak": 0.8 }, "sunX": 960, "sunY": 760, "sunR": 230,
+    "kicker": "Sesi tanya jawab",
+    "headline": "Terima **kasih**",
+    "subtitle": "[Nama Anda] · [kontak]",
+    "notes": ["Terima kasih. Kita buka sesi tanya jawab.\n(Ganti [Nama Anda] dan [kontak] dengan data Anda — bisa langsung dengan tombol E.)"] }
+ ]
+}

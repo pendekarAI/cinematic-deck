@@ -1,0 +1,117 @@
+# Cinematic Deck by Megabagus
+
+**Ubah slide apa pun menjadi presentasi sinematik, dalam satu file HTML.**
+
+Kirim PPTX, PDF, outline, catatan rapat, atau cukup topiknya. Claude membaca isinya, menemukan ceritanya, lalu menyutradarai setiap slide menjadi *adegan*: sampul dengan seni latar bergerak, angka yang menghitung, grafik yang tumbuh lalu "jujur" berubah skala, partikel yang membentuk teks, dan transisi pecah kaca, terbakar, atau hiperspasi. Hasilnya satu file `.html` yang bisa dibuka di browser mana pun. Tidak perlu PowerPoint, tidak perlu internet (kecuali untuk font), dan tulisannya bisa diedit langsung di slide.
+
+> [!IMPORTANT]
+> **Dibuat untuk Claude.** Claude Opus dan Sonnet bisa dipakai. Untuk hasil terbaik, set effort ke **high** (di Claude Code, ketik `/effort high`).
+
+<table>
+<tr>
+<td width="33%"><img src="docs/galeri/sampul-ridge.jpg" width="100%" alt="Sampul ridge"><br><sub><b>Sampul</b> · ridge</sub></td>
+<td width="33%"><img src="docs/galeri/sampul-orbit.jpg" width="100%" alt="Sampul orbit"><br><sub><b>Sampul</b> · orbit</sub></td>
+<td width="33%"><img src="docs/galeri/sampul-wave.jpg" width="100%" alt="Sampul wave"><br><sub><b>Sampul</b> · wave</sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/galeri/transisi-shatter.jpg" width="100%" alt="Transisi shatter"><br><sub><b>Transisi</b> · shatter (pecah kaca)</sub></td>
+<td width="33%"><img src="docs/galeri/transisi-burn.jpg" width="100%" alt="Transisi burn"><br><sub><b>Transisi</b> · burn (terbakar)</sub></td>
+<td width="33%"><img src="docs/galeri/transisi-warp.jpg" width="100%" alt="Transisi warp"><br><sub><b>Transisi</b> · warp (hiperspasi)</sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/galeri/adegan-kebun.jpg" width="100%" alt="Adegan kebun"><br><sub><b>Adegan khusus</b> · zona ketinggian</sub></td>
+<td width="33%"><img src="docs/galeri/adegan-sangrai.jpg" width="100%" alt="Adegan sangrai"><br><sub><b>Adegan khusus</b> · bar sangrai</sub></td>
+<td width="33%"><img src="docs/galeri/adegan-partikel.jpg" width="100%" alt="Adegan partikel"><br><sub><b>Partikel</b> · membentuk teks</sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/galeri/adegan-kartu.jpg" width="100%" alt="Adegan kartu"><br><sub><b>Daftar</b> · kartu per klik</sub></td>
+<td width="33%"><img src="docs/galeri/transisi-cube.jpg" width="100%" alt="Transisi cube"><br><sub><b>Transisi</b> · cube 3D</sub></td>
+<td width="33%"><img src="docs/galeri/transisi-liquid.jpg" width="100%" alt="Transisi liquid"><br><sub><b>Transisi</b> · liquid (meleleh)</sub></td>
+</tr>
+</table>
+
+## Cara kerjanya
+
+1. **Install skill-nya** (sekali saja, lihat di bawah).
+2. **Minta ke Claude dalam satu kalimat**, lampirkan file Anda jika ada:
+
+```text
+Ubah presentasi-penjualan.pptx ini jadi presentasi sinematik yang spektakuler.
+```
+
+> Buatkan deck sinematik 12 adegan tentang laporan tahunan 2025 divisi keuangan, palet biru korporat.
+
+> Turn my slides into a stunning cinematic presentation.
+
+3. **Claude menyutradarai.** Claude mengambil isi sumber (termasuk data grafik asli dan catatan pembicara dari PPTX), menulis ulang menjadi satu ide per layar, memilih jenis adegan dan efek yang cocok, membangun file HTML, lalu memeriksa sendiri hasilnya: tidak ada teks yang keluar layar, tidak ada error, dan efeknya terlihat.
+
+Prinsip yang dipegang skill ini:
+- **Detik pertama sudah sinematik.** Slide pertama selalu sampul bergerak, tidak pernah template putih.
+- **Satu ide per layar, satu langkah per klik.** Detail pindah ke catatan pembicara.
+- **Data diperlihatkan terjadi.** Angka menghitung, grafik tumbuh, ukuran dibandingkan lewat zoom.
+- **Efek besar dipakai hemat**, kira-kira 1 dari 3 adegan, di titik penting cerita, supaya tetap terasa fantastis.
+- **Jujur pada data.** Angka di layar harus berasal dari sumber.
+
+## Install
+
+**Sebagai plugin Claude Code (disarankan).** Di terminal:
+
+```sh
+claude plugin marketplace add pendekarAI/cinematic-deck
+claude plugin install cinematic-deck-by-megabagus@megabagus-cinematic-deck
+```
+
+Setelah itu skill bisa dipakai dari folder mana pun. Panggil langsung dengan `/cinematic-deck-by-megabagus:cinematic-deck-by-megabagus`, atau cukup minta "buat presentasi sinematik". Untuk memperbarui ke versi terbaru:
+
+```sh
+claude plugin marketplace update megabagus-cinematic-deck
+```
+
+**Manual.** Salin folder [`plugin/skills/cinematic-deck-by-megabagus`](plugin/skills/cinematic-deck-by-megabagus) ke `~/.claude/skills/`.
+
+**Kebutuhan:** Python 3 (hanya pustaka standar) untuk skrip build dan ekstraksi PPTX, plus browser modern (Chrome, Edge, Firefox, atau Safari) untuk menampilkan deck.
+
+## Mengendalikan presentasi
+
+| Tombol | Fungsi |
+|---|---|
+| → / spasi / klik | lanjut |
+| ← | kembali |
+| F | layar penuh |
+| N / P | catatan pembicara / catatan di jendela kedua |
+| O | semua adegan |
+| A | putar otomatis |
+| M | suara whoosh nyala/mati |
+| . | layar hitam |
+| **E** | **mode edit**: klik tulisan, ketik, Ctrl+B untuk warna aksen; tekan E lagi untuk menyimpan file baru |
+| ? | bantuan |
+
+## Isi repo
+
+| Path | Isi |
+|---|---|
+| [`plugin/skills/cinematic-deck-by-megabagus/SKILL.md`](plugin/skills/cinematic-deck-by-megabagus/SKILL.md) | Instruksi utama untuk Claude: alur kerja, prinsip, pemetaan isi → adegan |
+| [`…/assets/engine.html`](plugin/skills/cinematic-deck-by-megabagus/assets/engine.html) | Mesin presentasi satu file. Buka langsung di browser untuk demo semua efek |
+| [`…/references/recipes.md`](plugin/skills/cinematic-deck-by-megabagus/references/recipes.md) | Skema 13 jenis adegan, transisi, latar, palet |
+| [`…/references/effects.md`](plugin/skills/cinematic-deck-by-megabagus/references/effects.md) | Katalog efek fantastis dan sumber risetnya |
+| [`…/references/storytelling.md`](plugin/skills/cinematic-deck-by-megabagus/references/storytelling.md) | Cara menulis ulang slide membosankan menjadi adegan |
+| [`…/references/custom-scenes.md`](plugin/skills/cinematic-deck-by-megabagus/references/custom-scenes.md) | Membuat adegan khusus (`Cinema.recipe`) |
+| [`…/scripts/extract_pptx.py`](plugin/skills/cinematic-deck-by-megabagus/scripts/extract_pptx.py) | PPTX → outline JSON + gambar (termasuk data chart & catatan) |
+| [`…/scripts/build_deck.py`](plugin/skills/cinematic-deck-by-megabagus/scripts/build_deck.py) | deck.json → HTML, dengan validasi |
+| [`examples/perjalanan-kopi`](examples/perjalanan-kopi) | Contoh nyata: PPTX 5 slide → 10 adegan, dengan 3 adegan khusus. Buka [`perjalanan-kopi-sinematik.html`](examples/perjalanan-kopi/perjalanan-kopi-sinematik.html) |
+
+Membangun ulang contoh:
+
+```sh
+python plugin/skills/cinematic-deck-by-megabagus/scripts/build_deck.py examples/perjalanan-kopi/deck.json -o examples/perjalanan-kopi/perjalanan-kopi-sinematik.html --recipes examples/perjalanan-kopi/custom.js
+```
+
+## Lisensi
+
+- **Kode** (`engine.html`, `scripts/`, `custom.js`, manifest plugin): [MIT](LICENSES/MIT.txt).
+- **Panduan dan prompt** (semua file `.md`): [CC BY-NC 4.0](LICENSES/CC-BY-NC-4.0.txt). Deck yang Anda buat dengan skill ini, termasuk untuk klien atau komersial, sepenuhnya milik Anda.
+- Font dimuat dari Google Fonts (Unbounded, Geist, Geist Mono, Newsreader), berlisensi [SIL OFL 1.1](LICENSES/OFL-1.1.txt).
+
+Detail ada di [LICENSE](LICENSE). Teknik efek dipelajari dari sumber terbuka yang dicantumkan di [effects.md](plugin/skills/cinematic-deck-by-megabagus/references/effects.md#7-sumber-riset), lalu ditulis ulang.
+
+Dibuat oleh [megabagus](https://github.com/pendekarAI).

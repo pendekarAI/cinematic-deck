@@ -1,0 +1,17 @@
+{
+  "name": "megabagus-cinematic-deck",
+  "owner": {
+    "name": "Mega Bagus Herlambang (megabagus)",
+    "url": "https://github.com/pendekarAI"
+  },
+  "metadata": {
+    "description": "Skill Claude dari megabagus: Cinematic Deck, ubah slide apa pun menjadi presentasi sinematik satu file HTML."
+  },
+  "plugins": [
+    {
+      "name": "cinematic-deck-by-megabagus",
+      "source": "./plugin",
+      "description": "Ubah PPTX, PDF, outline, atau topik menjadi presentasi sinematik layar penuh: sampul bergerak, angka yang menghitung, grafik yang tumbuh, transisi pecah kaca/terbakar/hiperspasi, catatan pembicara, dan mode edit tanpa coding."
+    }
+  ]
+}
