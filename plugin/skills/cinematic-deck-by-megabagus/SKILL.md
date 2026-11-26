@@ -55,7 +55,9 @@ Satu slide sumber bisa menjadi 0, 1, atau 2 adegan. Target umum: 8–16 adegan u
 | Diagram khusus | `custom` atau resep kustom | Lihat `references/custom-scenes.md` |
 | Penutup / tanya jawab | `cover` dengan `art` yang sama seperti pembuka, `align:"center"` | Bingkai penutup yang setara megahnya dengan pembuka |
 
-**Memilih seni latar sampul (`art`)** sesuai isi: `ridge` untuk perjalanan, alam, pertanian, pertumbuhan, atau "dari hulu ke hilir". `orbit` untuk teknologi, sains, data, masa depan, ekosistem. `wave` untuk tema umum, keuangan, kreatif, atau korporat yang elegan. `image` (foto) jika sumber punya foto yang kuat. Pilih palet yang serasi dengan topik, misalnya `ember` untuk kopi/kuliner, `forest` untuk lingkungan, dan `ultra` untuk korporat.
+**Warna brand.** Jika user memberi logo atau menyebut brand, ambil warna langsung dari file logo (sampling piksel, misalnya dengan System.Drawing atau Python), lalu pakai palet brand. Untuk Cendekia Digital Global sudah tersedia `cendekia`, `cendekia-deep`, dan `cendekia-light`. Untuk brand lain, isi `theme.colors` (`accent`, `accent2`, dan bila perlu `bg`, `ink`). Semua efek cahaya ikut warna palet, jadi deck tidak akan "jatuh" ke oranye. Tampilkan logo di sampul lewat `logo` (pakai `logoChip:true` bila logonya gelap). Jangan memasukkan logo atau aset milik user ke repo publik.
+
+**Memilih seni latar sampul (`art`)** sesuai isi: `ridge` untuk perjalanan, alam, pertanian, pertumbuhan, atau "dari hulu ke hilir". `orbit` untuk teknologi, sains, data, masa depan, ekosistem. `wave` untuk tema umum, keuangan, kreatif, atau korporat yang elegan. `bubbles` untuk brand berlogo lingkaran, edukasi, kesehatan. `network` untuk digital, komunitas, kolaborasi. `image` (foto) jika sumber punya foto yang kuat. Pilih palet yang serasi dengan topik, misalnya `ember` untuk kopi/kuliner, `forest` untuk lingkungan, dan `ultra` untuk korporat.
 
 **Template putih `boring`** adalah gimmick opsional ("template membosankan yang pecah"). Pakai **hanya** jika user memintanya secara eksplisit, dan tidak pernah sebagai adegan pertama. Taruh setelah sampul, misalnya sebagai "contoh slide lama" sebelum disobek dengan transisi `tear`.
 
@@ -122,4 +124,4 @@ Skill ini dipasang sebagai plugin dari repo [pendekarAI/cinematic-deck](https://
 - `references/recipes.md`: skema semua resep, transisi, latar, dan palet.
 - `references/storytelling.md`: cara menulis ulang slide membosankan menjadi adegan, dengan contoh sebelum/sesudah.
 - `references/custom-scenes.md`: API `Cinema.recipe` untuk adegan khusus.
-- `references/effects.md`: katalog efek fantastis (14 transisi sinematik, 9 efek teks, 10 efek adegan, odometer, lampu sorot), kapan memakainya, cara memeriksanya, dan sumber risetnya.
+- `references/effects.md`: katalog 80+ efek (36 transisi, 14 efek teks, 16 efek adegan, 8 latar, 5 seni sampul, odometer, lampu sorot), kapan memakainya, cara memeriksanya, dan sumber risetnya.

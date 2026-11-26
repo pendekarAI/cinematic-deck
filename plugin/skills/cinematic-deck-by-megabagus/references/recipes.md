@@ -42,8 +42,8 @@
 | `notes` | string atau array per beat: ucapan + (arahan panggung) |
 | `hold` / `holds` | detik per beat untuk putar otomatis (angka, atau array per beat) |
 | `pages` | array label HUD per beat (mis. `["10³","10⁶"]`), menggantikan "03 / 12" |
-| `fx` | efek adegan: `grain`, `vignette`, `lightleak`, `tilt`, `marquee`, `burst`, `letterbox`, `godrays`, `flare`, `weather`, `push`, `focus` (lihat effects.md) |
-| `textfx` | efek teks: `scramble`, `type`, `glitch`, `marker`, `shine`, `flap`, `blur`, `neon`, `wave`, `none` (lihat effects.md) |
+| `fx` | efek adegan: `grain`, `vignette`, `lightleak`, `tilt`, `marquee`, `burst`, `letterbox`, `godrays`, `flare`, `weather`, `push`, `focus`, `bubbles`, `network`, `coderain`, `sparkles`, `rings`, `hud` (lihat effects.md) |
+| `textfx` | efek teks: `scramble`, `type`, `glitch`, `marker`, `shine`, `flap`, `blur`, `neon`, `wave`, `gradient`, `reveal`, `outline`, `pop`, `underline`, `none` (lihat effects.md) |
 | `warp` | kecepatan latar `stars`/`grid` (stars: 0.005–0.3; grid: 0.1–1) |
 
 Teks di layar mendukung `**kata**` (warna aksen) dan `\n` (baris baru).
@@ -62,7 +62,8 @@ Teks di layar mendukung `**kata**` (warna aksen) dan `\n` (baris baru).
   "align":"left" }
 ```
 Semua elemen tampil sendiri dalam satu beat, berurutan: seni latar naik → kicker → judul (kata demi kata) → subjudul → presenter/tanggal. Tidak perlu klik.
-- `art`: `ridge` (lapisan pegunungan berkabut + matahari bergaris), `orbit` (orbit elips dengan titik bergerak + inti bercahaya), `wave` (pita garis gelombang), `none`. Default `wave`.
+- `art`: `ridge` (lapisan pegunungan berkabut + matahari bergaris), `orbit` (orbit elips dengan titik bergerak + inti bercahaya), `wave` (pita garis gelombang), `bubbles` (tiga bola bercahaya: besar, sedang, kecil, seperti motif logo lingkaran; posisi `orbsX`/`orbsY`), `network` (globe jaringan titik dan garis yang berputar; posisi `netX`), `none`. Default `wave`.
+- `logo`: path gambar logo (taruh di sebelah deck.json), tampil di kanan atas sampul. `logoChip:true` memberi pelat putih agar logo berwarna gelap tetap terbaca di latar gelap. `logoHeight` (px, default 64), `logoAlt`.
 - `image`: path foto untuk dijadikan latar (menggantikan `art`), dengan bayangan gelap di sisi kiri. Opsional `position`.
 - `align`: `left` (default, judul kiri dan seni di kanan) atau `center` (cocok untuk penutup).
 - Penyesuaian seni: `sunX`, `sunY`, `sunR` (ridge), `orbitX` (orbit).
@@ -95,7 +96,7 @@ Satu baris = satu beat. Ukuran huruf otomatis menurut panjang teks (≤12 karakt
             { "value":38.5, "decimals":1, "suffix":"%", "label":"lebih cepat dari **target**" },
             { "value":3.5e52, "label":"kombinasi", "prefix":"≈ " } ] }
 ```
-Satu item = satu beat. `"style":"odometer"` membuat digit berputar seperti meteran (lihat effects.md). Opsi: `from` (default 0), `duration` (detik, default 2.4), `prefix`, `suffix`, `decimals`, `size`. Nilai ≥ 10¹² otomatis ditulis "3,5 × 10⁵²". `align:"center"` tersedia.
+Satu item = satu beat. `"style":"odometer"` membuat digit berputar seperti meteran (lihat effects.md). `"group": false` mematikan pemisah ribuan, untuk tahun atau kode (2026, bukan 2.026). Opsi: `from` (default 0), `duration` (detik, default 2.4), `prefix`, `suffix`, `decimals`, `size`. Nilai ≥ 10¹² otomatis ditulis "3,5 × 10⁵²". `align:"center"` tersedia.
 
 ### `chart` — grafik yang tumbuh, lalu jujur
 ```json
@@ -198,12 +199,23 @@ Atribut beat: `data-b="n"` (muncul di beat n), `data-u="n"` (hilang setelah beat
 | `blocks` | larut kotak-kotak digital | data, teknologi |
 | `dots` | tirai polkadot | ringan, kreatif |
 | `clock` | sapuan jarum jam | waktu, tenggat |
+| `orbs` | tiga lingkaran (motif logo) membuka adegan | bab brand, edukasi |
+| `iris` | iris film klasik dengan cincin | jeda dramatis |
+| `blinds` | tirai horizontal 3D | korporat, langkah |
+| `swap` | tukar kartu 3D | perbandingan |
+| `zoomblur` | tembus zoom blur | fokus ke detail |
+| `wind` | tertiup angin per irisan | perubahan cepat |
+| `split` | terbelah atas-bawah + garis cahaya | peluncuran, penutup |
+| `hexagon` | sarang lebah bercahaya | teknologi, data |
+| `diagonal` | sapuan diagonal bercahaya | rapi, korporat |
+| `tvoff` | TV tabung dimatikan | retro, humor |
+| `slide` | dorong ke samping + motion blur | kronologi, ritme cepat |
 
-Mulai dari `shatter` ke bawah adalah transisi "besar". Detail, efek teks (`textfx`), efek adegan (`fx`), dan odometer ada di **`references/effects.md`**.
+Mulai dari `shatter` ke bawah adalah transisi sinematik. Yang paling "besar" (perlu dipakai hemat): shatter, burn, glitch, warp, liquid, filmburn, melt, ripple, gridflip, doorway, wind, tvoff, zoomblur. Detail, efek teks (`textfx`), efek adegan (`fx`), dan odometer ada di **`references/effects.md`**.
 Mundur (←) selalu memakai fade cepat. Pengguna dengan *reduced motion* otomatis mendapat fade.
 
 ## 5. Latar (`bg`)
-`aurora` (gumpalan cahaya bergerak, emosional) · `stars` (bintang melaju, `warp` mengatur kecepatan) · `dust` (debu melayang, default tenang) · `grid` (lantai grid perspektif, teknologi/data) · `paper` (tekstur kertas statis, untuk palet terang) · `solid` / `none` (warna polos).
+`aurora` (gumpalan cahaya bergerak, emosional) · `stars` (bintang melaju, `warp` mengatur kecepatan) · `dust` (debu melayang, default tenang) · `grid` (lantai grid perspektif, teknologi/data) · `paper` (tekstur kertas statis, untuk palet terang) · `mesh` (gradasi mesh lembut bergerak, korporat/brand) · `dotgrid` (kisi titik dengan gelombang cahaya, teknologi) · `waves` (lapisan gelombang di bawah, tenang) · `solid` / `none` (warna polos).
 
 ## 6. Palet & font
 | Palet | bg | ink | accent | suasana |
@@ -216,6 +228,11 @@ Mundur (←) selalu memakai fade cepat. Pengguna dengan *reduced motion* otomati
 | `wine` | #2a0a17 | #fff0f3 | #ff5d7a | dramatis, emosional |
 | `mono` | #0a0a0a | #ffffff | #ffffff | minimal hitam-putih |
 | `blank` | #ffffff | #000000 | #2b5cff | putih polos |
+| `cendekia` | #04131f | #eaf6fd | #60bbe8 (accent2 #2182b5) | brand Cendekia, gelap: navy, biru, biru langit |
+| `cendekia-deep` | #0b3a52 | #ffffff | #60bbe8 (accent2 #9fdcff) | brand Cendekia, biru tua kaya untuk adegan kontras |
+| `cendekia-light` | #f5f9fc | #12445e | #2182b5 (accent2 #60bbe8) | brand Cendekia, terang untuk perbandingan dan tabel |
+
+**Palet brand lain:** pilih palet terdekat lalu timpa dengan warna logo, misalnya `"theme":{"palette":"cendekia","colors":{"accent":"#…","accent2":"#…"}}`. Ambil warnanya langsung dari file logo (sampling piksel), jangan ditebak. Semua efek cahaya ikut berubah warna (lihat effects.md).
 
 Warna merek: `"theme":{"palette":"nocturne","colors":{"accent":"#E30613"}}`. Kunci yang bisa ditimpa: `bg`, `ink`, `dim`, `accent`, `accent2`.
 Font default: display **Unbounded** (300/800), teks **Geist**, mono **Geist Mono**, serif **Newsreader** miring. Font bisa ditimpa lewat `theme.fonts` (string CSS font-family).

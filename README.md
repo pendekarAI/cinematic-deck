@@ -38,14 +38,30 @@ Kirim PPTX, PDF, outline, catatan rapat, atau cukup topiknya. Claude membaca isi
 <td width="33%"><img src="docs/galeri/transisi-melt.jpg" width="100%" alt="Transisi melt"><br><sub><b>Transisi</b> · melt (kolom meleleh)</sub></td>
 <td width="33%"><img src="docs/galeri/transisi-dots.jpg" width="100%" alt="Transisi dots"><br><sub><b>Transisi</b> · dots (tirai polkadot)</sub></td>
 </tr>
+<tr>
+<td width="33%"><img src="docs/galeri/biru-sampul.jpg" width="100%" alt="Sampul bubbles palet cendekia"><br><sub><b>Palet brand biru</b> · sampul bubbles</sub></td>
+<td width="33%"><img src="docs/galeri/biru-hexagon.jpg" width="100%" alt="Transisi hexagon"><br><sub><b>Transisi</b> · hexagon (sarang lebah)</sub></td>
+<td width="33%"><img src="docs/galeri/biru-burn.jpg" width="100%" alt="Burn biru"><br><sub><b>Burn</b> · ikut warna palet</sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/galeri/biru-orbs.jpg" width="100%" alt="Transisi orbs"><br><sub><b>Transisi</b> · orbs (motif logo)</sub></td>
+<td width="33%"><img src="docs/galeri/biru-kartu.jpg" width="100%" alt="Kartu dengan jaringan"><br><sub><b>Efek</b> · network (plexus)</sub></td>
+<td width="33%"><img src="docs/galeri/biru-grafik.jpg" width="100%" alt="Grafik dengan HUD"><br><sub><b>Efek</b> · HUD + latar gelombang</sub></td>
+</tr>
 </table>
 
 **Efek yang tersedia:**
-- **Transisi besar:** shatter, burn, filmburn, glitch, warp, liquid, melt, ripple, gridflip, doorway, cube, blocks, dots, clock.
-- **Transisi klasik:** fade, tear, slam, wash, line, portal, daybreak, fold, flaps.
-- **Efek teks:** shine, scramble, type, glitch, marker, flap, blur, neon, wave.
-- **Efek adegan:** light leak, god rays, kilau lensa anamorfik, letterbox sinemaskop, hujan/salju/bara, kamera maju (push), rack focus, tilt 3D, marquee raksasa, confetti.
-- **Angka & alat presenter:** odometer, lampu sorot. Semua efek bisa dilihat di [katalog efek](plugin/skills/cinematic-deck-by-megabagus/references/effects.md).
+Total lebih dari 80 efek:
+- **36 transisi.**
+  - *Sinematik:* shatter, burn, filmburn, glitch, warp, liquid, melt, ripple, gridflip, doorway, cube, blocks, dots, clock, orbs, iris, blinds, swap, zoomblur, wind, split, hexagon, diagonal, tvoff, slide.
+  - *Klasik:* fade, tear, slam, wash, line, portal-in, portal-out, daybreak, fold, flaps, cut.
+- **14 efek teks:** shine, scramble, type, glitch, marker, flap, blur, neon, wave, gradient, reveal, outline, pop, underline.
+- **16 efek adegan:** light leak, god rays, kilau lensa anamorfik, letterbox sinemaskop, hujan/salju/bara, push, rack focus, tilt 3D, marquee raksasa, confetti, gelembung, jaringan plexus, hujan kode, kilau bintang, cincin sonar, bingkai HUD.
+- **8 latar:** aurora, stars, dust, grid, paper, mesh, dotgrid, waves.
+- **5 seni sampul:** ridge, orbit, wave, bubbles, network.
+- **Lainnya:** odometer, lampu sorot, logo di sampul.
+
+Semua efek cahaya mengikuti warna palet. Palet `cendekia`, `cendekia-deep`, dan `cendekia-light` membuat seluruh deck berwarna brand biru; contohnya ada di [`examples/tema-biru-brand`](examples/tema-biru-brand). Katalog lengkap: [effects.md](plugin/skills/cinematic-deck-by-megabagus/references/effects.md).
 
 ## Cara kerjanya
 
@@ -116,6 +132,7 @@ claude plugin marketplace update megabagus-cinematic-deck
 | [`…/references/custom-scenes.md`](plugin/skills/cinematic-deck-by-megabagus/references/custom-scenes.md) | Membuat adegan khusus (`Cinema.recipe`) |
 | [`…/scripts/extract_pptx.py`](plugin/skills/cinematic-deck-by-megabagus/scripts/extract_pptx.py) | PPTX → outline JSON + gambar (termasuk data chart & catatan) |
 | [`…/scripts/build_deck.py`](plugin/skills/cinematic-deck-by-megabagus/scripts/build_deck.py) | deck.json → HTML, dengan validasi |
+| [`examples/tema-biru-brand`](examples/tema-biru-brand) | Contoh palet brand biru (cendekia) dengan semua efek paket 3. Buka [`tema-biru-brand.html`](examples/tema-biru-brand/tema-biru-brand.html) |
 | [`examples/perjalanan-kopi`](examples/perjalanan-kopi) | Contoh nyata: PPTX 5 slide → 10 adegan, dengan 3 adegan khusus. Buka [`perjalanan-kopi-sinematik.html`](examples/perjalanan-kopi/perjalanan-kopi-sinematik.html) |
 
 Membangun ulang contoh:

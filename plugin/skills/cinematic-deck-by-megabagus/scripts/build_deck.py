@@ -22,14 +22,16 @@ RECIPES = {
 }
 TRANSITIONS = {'cut', 'fade', 'wash', 'slam', 'tear', 'fold', 'flaps', 'portal-in', 'portal-out', 'daybreak', 'line',
                'shatter', 'burn', 'glitch', 'liquid', 'cube', 'warp',
-               'doorway', 'gridflip', 'melt', 'blocks', 'dots', 'clock', 'filmburn', 'ripple'}
-BIG_TRANSITIONS = {'shatter', 'burn', 'glitch', 'warp', 'liquid', 'filmburn', 'melt', 'ripple', 'gridflip', 'doorway'}
-TEXTFX = {'scramble', 'type', 'typewriter', 'glitch', 'marker', 'shine', 'flap', 'blur', 'neon', 'wave', 'none'}
+               'doorway', 'gridflip', 'melt', 'blocks', 'dots', 'clock', 'filmburn', 'ripple',
+               'orbs', 'iris', 'blinds', 'swap', 'zoomblur', 'wind', 'split', 'hexagon', 'diagonal', 'tvoff', 'slide'}
+BIG_TRANSITIONS = {'shatter', 'burn', 'glitch', 'warp', 'liquid', 'filmburn', 'melt', 'ripple', 'gridflip', 'doorway', 'wind', 'tvoff', 'zoomblur'}
+TEXTFX = {'scramble', 'type', 'typewriter', 'glitch', 'marker', 'shine', 'flap', 'blur', 'neon', 'wave', 'gradient', 'reveal', 'outline', 'pop', 'underline', 'none'}
 SCENEFX = {'grain', 'vignette', 'lightleak', 'tilt', 'marquee', 'marqueeTop', 'marqueeSpeed', 'burst', 'burstDelay', 'burstX', 'burstY',
-           'letterbox', 'godrays', 'raysX', 'raysY', 'raysColor', 'flare', 'flareX', 'flareY', 'flareColor', 'weather', 'push', 'focus'}
+           'letterbox', 'godrays', 'raysX', 'raysY', 'raysColor', 'flare', 'flareX', 'flareY', 'flareColor', 'weather', 'push', 'focus',
+           'bubbles', 'network', 'networkCount', 'coderain', 'coderainChars', 'sparkles', 'rings', 'ringsX', 'ringsY', 'hud'}
 WEATHER = {'rain', 'snow', 'embers'}
-BGS = {'none', 'solid', 'aurora', 'stars', 'dust', 'grid', 'paper'}
-PALETTES = {'nocturne', 'paper', 'ultra', 'ember', 'forest', 'wine', 'mono', 'blank'}
+BGS = {'none', 'solid', 'aurora', 'stars', 'dust', 'grid', 'paper', 'mesh', 'dotgrid', 'waves'}
+PALETTES = {'nocturne', 'paper', 'ultra', 'ember', 'forest', 'wine', 'mono', 'blank', 'cendekia', 'cendekia-deep', 'cendekia-light'}
 
 
 def words(s):
@@ -54,7 +56,7 @@ def validate(deck, base_dir, custom_names):
     for a, b in zip(scenes, scenes[1:]):
         if a.get('enter') and a.get('enter') == b.get('enter') and a['enter'] in BIG_TRANSITIONS:
             warns.append(f'scenes {a.get("id")} → {b.get("id")}: same big transition "{a["enter"]}" twice in a row')
-    arts = {'ridge', 'orbit', 'wave', 'none'}
+    arts = {'ridge', 'orbit', 'wave', 'bubbles', 'network', 'none'}
     for s in scenes:
         if s.get('recipe') == 'cover' and s.get('art') and s['art'] not in arts:
             warns.append(f'scene {s.get("id")}: unknown cover art "{s["art"]}" (use {sorted(arts)})')
@@ -90,9 +92,11 @@ def validate(deck, base_dir, custom_names):
                 warns.append(f'{tag}: unknown fx key "{k}" (use {sorted(SCENEFX)})')
         if fx.get('weather') and fx['weather'] not in WEATHER:
             warns.append(f'{tag}: fx.weather "{fx["weather"]}" unknown (use {sorted(WEATHER)})')
-        overlays = [k for k in ('lightleak', 'godrays', 'flare', 'weather') if fx.get(k)]
+        overlays = [k for k in ('lightleak', 'godrays', 'flare', 'weather', 'bubbles', 'network', 'coderain', 'sparkles', 'rings') if fx.get(k)]
         if len(overlays) > 2:
             warns.append(f'{tag}: {len(overlays)} light/weather overlays ({", ".join(overlays)}) — more than 2 muddies the picture')
+        if s.get('image') is None and s.get('recipe') == 'cover' and s.get('logo') and not str(s['logo']).startswith(('http', 'data:')) and not os.path.exists(os.path.join(base_dir, s['logo'])):
+            warns.append(f'{tag}: cover logo "{s["logo"]}" not found next to the deck JSON')
         if fx.get('letterbox') and s.get('recipe') in ('list', 'compare', 'chart', 'timeline'):
             warns.append(f'{tag}: letterbox bars cover the top/bottom 110px — headings or notes in "{s.get("recipe")}" may be hidden')
         b = s.get('bg')

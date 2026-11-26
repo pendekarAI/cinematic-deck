@@ -32,6 +32,17 @@ Semua efek di bawah sudah ada di `assets/engine.html` dan dipanggil dari `deck.j
 | `blocks` | Kotak-kotak acak (dengan piksel warna aksen) melarutkan adegan lama | Data, digital, piksel, teknologi | 1,35 dtk |
 | `dots` | Tirai polkadot: lingkaran tumbuh dari tengah sampai menutup layar | Ringan, kreatif, pop, anak muda | 1,35 dtk |
 | `clock` | Sapuan jarum jam dengan jarum cahaya | Waktu, tenggat, linimasa, "satu tahun kemudian" | 1,45 dtk |
+| `orbs` | Tiga lingkaran beda ukuran (motif logo) tumbuh dan membuka adegan baru, dengan cincin bercahaya | Pembuka bab untuk brand berlogo lingkaran, edukasi, komunitas | 1,55 dtk |
+| `iris` | Iris film klasik: adegan menutup jadi titik di layar hitam dengan cincin cahaya, lalu membuka lagi | Jeda dramatis, "sementara itu…", pergantian babak | 1,55 dtk |
+| `blinds` | Tirai horizontal 3D, bilah demi bilah berputar dari atas ke bawah | Laporan, langkah berurutan, korporat | 1,35 dtk |
+| `swap` | Dua kartu bertukar tempat dalam ruang 3D | Membandingkan, "di sisi lain", sebelum/sesudah | 1,35 dtk |
+| `zoomblur` | Tembus zoom dengan jejak blur radial | Fokus ke detail, "masuk lebih dalam" | 1,35 dtk |
+| `wind` | Adegan tertiup angin: 30 irisan horizontal terbang ke kiri dengan motion blur | Perubahan cepat, "tinggalkan yang lama" | 1,45 dtk |
+| `split` | Layar terbelah atas-bawah dengan garis cahaya, adegan baru maju dari belakang | Pembukaan besar, peluncuran, penutup | 1,4 dtk |
+| `hexagon` | Sarang lebah heksagon bercahaya menyebar dari tengah | Teknologi, data, jaringan, sains | 1,45 dtk |
+| `diagonal` | Sapuan diagonal dengan tepi cahaya | Transisi rapi korporat, dinamis tapi tenang | 1,3 dtk |
+| `tvoff` | Layar TV tabung dimatikan (jadi garis lalu titik), adegan baru menyala | Retro, "matikan cara lama", humor | 1,35 dtk |
+| `slide` | Adegan baru mendorong yang lama ke samping (paralaks + motion blur) | Kronologi, langkah berikutnya, ritme cepat | 1,1 dtk |
 
 Transisi klasik tetap tersedia: `fade`, `tear`, `slam`, `wash`, `line`, `portal-in`, `portal-out`, `daybreak`, `fold`, `flaps`, `cut` (lihat recipes.md §4).
 Warna bara `burn` bisa diganti per adegan: `"colors":{"burnColor":"#7cf0b5"}`.
@@ -49,6 +60,11 @@ Dipasang per adegan dengan `"textfx": "<nama>"`. Efek berlaku pada teks utama ad
 | `blur` | Huruf demi huruf muncul dari kabur ke tajam (efek *rack focus*) | Kalimat reflektif, sampul elegan, kutipan |
 | `neon` | Tulisan menyala seperti lampu neon: berkedip saat dinyalakan, lalu sesekali bergetar | Malam, hiburan, energi, kafe/kuliner, penutup yang berkesan |
 | `wave` | Huruf-huruf jatuh dan memantul ke tempatnya | Ceria, edukasi anak, produk konsumen |
+| `gradient` | Isi huruf bergradasi `ink` → `accent` → `accent2` yang mengalir pelan | Judul brand, teknologi, slogan |
+| `reveal` | Blok warna menyapu teks lalu membukanya (block reveal) | Judul bab, kartu, pengumuman tegas |
+| `outline` | Teks muncul sebagai garis tepi warna aksen, lalu terisi penuh | Pernyataan kuat, poster, penutup |
+| `pop` | Kata demi kata membesar dari nol dan memantul | Ceria, angka/kata kunci singkat |
+| `underline` | Garis bawah warna aksen tergambar di bawah kata `**aksen**` | Menekankan kata kunci dengan halus |
 | `none` | Matikan (misalnya `shine` default di cover) | — |
 Satu deck cukup memakai 2–3 jenis efek teks. Efek `scramble`/`type` paling kuat di kalimat ≤ 10 kata.
 
@@ -70,7 +86,16 @@ Satu deck cukup memakai 2–3 jenis efek teks. Efek `scramble`/`type` paling kua
 | `push` | Kamera maju sangat pelan (dolly-in) selama adegan tampil | `true` (6%) atau angka, misalnya 0.1. Membuat adegan diam terasa hidup. Bagus untuk `quote`, `statement`, `image` |
 | `focus` | *Rack focus*: latar mulai kabur lalu menajam. `"dof"` membuat latar tetap kabur (depth of field) | `true` atau `"dof"` |
 
-Maksimal 2 overlay cahaya/cuaca (`lightleak`, `godrays`, `flare`, `weather`) per adegan, karena lebih dari itu membuat gambar keruh. Validator akan memberi peringatan.
+| `bubbles` | Gelembung transparan bergradasi (motif lingkaran logo) naik pelan di belakang teks | `true` atau 0–1. Cocok untuk brand berlogo lingkaran, edukasi, kesehatan |
+| `network` | Jaringan titik dan garis (plexus) yang bergerak di belakang teks | Teknologi, digital, komunitas, kolaborasi. `networkCount` (default 70) |
+| `coderain` | Hujan karakter biner/kode berwarna aksen di latar | Teknologi, data, keamanan. `coderainChars` mengganti karakter (default `"01"`). Paling bagus dengan `bg:"none"` |
+| `sparkles` | Kilau bintang empat sudut berkelip di belakang teks | Pencapaian, perayaan, sampul elegan |
+| `rings` | Cincin sonar memancar dari satu titik (`ringsX`, `ringsY`) | Jangkauan, dampak, sinyal, angka penting |
+| `hud` | Bingkai HUD teknologi: sudut siku, garis pindai, skala, label (isi string untuk label pojok kanan atas, misalnya `"DATA // 2026"`) | Dashboard, data, teknologi |
+
+**Warna efek mengikuti palet.** Semua efek cahaya (light leak, burn, filmburn, bara, flare, confetti, orbs, hexagon, HUD, dan lainnya) mengambil warna dari `accent` dan `accent2` palet adegan. Dengan palet `cendekia`, semuanya biru. Dengan `ember`, semuanya hangat. Untuk brand lain, cukup isi `theme.colors` dengan warna brand, dan seluruh efek ikut menyesuaikan.
+
+Maksimal 2 overlay cahaya/cuaca/ambien (`lightleak`, `godrays`, `flare`, `weather`, `bubbles`, `network`, `coderain`, `sparkles`, `rings`) per adegan, karena lebih dari itu membuat gambar keruh. Validator akan memberi peringatan.
 
 **Alat presenter:** tekan **L** untuk lampu sorot. Layar menjadi gelap kecuali lingkaran terang yang mengikuti mouse, berguna untuk menunjuk bagian grafik.
 
@@ -80,6 +105,7 @@ Di resep `counter`, tambahkan `"style": "odometer"` (untuk semua item) atau di i
 ## 5. Resep pemakaian per suasana
 - **Film / dokumenter:** `cover` + `flare`, `letterbox` + `push` di adegan foto, `filmburn` untuk flashback, `textfx: blur` di kalimat reflektif, `weather: rain` di bagian masa sulit.
 - **Perjalanan / pariwisata / acara:** `textfx: flap` untuk destinasi atau jadwal, `doorway` untuk "babak baru", `clock` untuk perpindahan waktu, `godrays` di sampul.
+- **Brand biru / edukasi / teknologi (palet `cendekia`):** sampul `art:"bubbles"` + `logo` + `sparkles` + `flare`, transisi `orbs` untuk bab pertama, `hexagon` untuk data, `blinds` atau `diagonal` untuk ritme korporat, `textfx: gradient` di slogan, `network` atau `hud` di latar data, penutup `art:"network"`. Contoh lengkapnya: `examples/tema-biru-brand` di repo.
 - **Kuliner / kafe / hiburan malam:** `textfx: neon` di penutup, `weather: embers` untuk api atau sangrai, `dots` untuk transisi yang ringan.
 - **Laporan korporat:** `cover` (wave/orbit) + `lightleak` ringan → `counter` odometer + `burst` untuk pencapaian → `chart` dengan `glitch` sebelum twist → penutup `cover` + `shine`.
 - **Teknologi / startup:** `warp` ke bab masa depan, `textfx: scramble` di klaim utama, `glitch` sekali di slide "masalah", `cube` untuk "sisi lain".
@@ -110,4 +136,6 @@ Contoh: `?freeze=sangrai,burn,0.45`. Ambil screenshot headless (lihat SKILL.md l
 - Neon sign (text-shadow berlapis, kedip parsial lebih realistis): https://css-tricks.com/?p=340420 · https://dev.to/amirlotfi/how-to-create-neon-text-using-vanilla-css-19k7
 - Blur reveal per huruf (Codrops, *Blurry Text Reveal*): https://tympanus.net/codrops/2024/04/23/blurry-text-reveal-on-scroll · stagger per huruf: https://tympanus.net/codrops/2020/06/17/making-stagger-reveal-animations-for-text/
 - Letterbox 2.39:1, kilau lensa anamorfik, dan *god rays* (efek kamera sinematik): https://sbox.game/shy/cineshaders · https://www.manula.com/manuals/fxhome/hitfilm-pro/7/en/topic/lights-flares · https://framer.university/blog/how-to-create-an-animated-god-rays-effect-in-framer · efek live di canvas: https://web.dev/articles/manipulating-live-effects
+- **Paket efek 3** (orbs, iris, blinds, swap, zoomblur, wind, split, hexagon, diagonal, tvoff, slide) diturunkan dari keluarga gl-transitions *CircleCrop/circleopen*, *windowblinds*, *swap*, *CrossZoom*, *wind*, *HorizontalOpen*, *hexagonalize*, *directionalwipe*, *old_tv_lost_signal*, *Directional* (katalog di atas). Motif `orbs`, `bubbles`, dan palet `cendekia` diambil dari logo Cendekia Digital Global (navy `#166284`, biru `#2182b5`, biru langit `#60bbe8`).
+- Block reveal teks (Codrops, stagger/reveal): https://tympanus.net/codrops/2020/06/17/making-stagger-reveal-animations-for-text/
 - FLIP / View Transitions (referensi bila nanti menambah "magic move"): https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/same-document-transitions

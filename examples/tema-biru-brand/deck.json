@@ -1,0 +1,305 @@
+{
+  "title": "Tema Biru Brand — contoh palet cendekia",
+  "lang": "id",
+  "theme": {
+    "palette": "cendekia"
+  },
+  "scenes": [
+    {
+      "id": "sampul",
+      "title": "Sampul",
+      "recipe": "cover",
+      "art": "bubbles",
+      "kicker": "Contoh tema · palet cendekia",
+      "headline": "Presentasi yang **diingat**",
+      "subtitle": "Palet navy, biru, dan biru langit: semua efek ikut berwarna brand.",
+      "presenter": "[Nama Presenter]",
+      "date": "2026",
+      "fx": {
+        "sparkles": 0.7,
+        "flare": 0.8
+      },
+      "notes": [
+        "Sampul memakai motif tiga lingkaran dari logo, dalam warna brand."
+      ]
+    },
+    {
+      "id": "momen",
+      "title": "Satu momen",
+      "recipe": "statement",
+      "enter": "orbs",
+      "bg": "mesh",
+      "textfx": "gradient",
+      "fx": {
+        "bubbles": 0.8
+      },
+      "lines": [
+        "Orang tidak mengingat **slide**.",
+        "Mereka mengingat **momen**."
+      ],
+      "mode": "stack",
+      "notes": [
+        "Transisi orbs: tiga lingkaran logo membuka adegan.",
+        "Teks bergradasi biru."
+      ]
+    },
+    {
+      "id": "angka",
+      "title": "Angka",
+      "recipe": "counter",
+      "enter": "iris",
+      "bg": "none",
+      "style": "odometer",
+      "kicker": "Data ilustrasi",
+      "fx": {
+        "rings": 0.9,
+        "burst": [
+          0
+        ],
+        "burstDelay": 2.2
+      },
+      "items": [
+        {
+          "value": 2026,
+          "group": false,
+          "label": "angka berputar seperti **odometer**",
+          "sub": "Contoh, bukan data perusahaan."
+        }
+      ],
+      "notes": [
+        "Transisi iris, cincin sonar di latar, confetti biru saat angka berhenti."
+      ]
+    },
+    {
+      "id": "prinsip",
+      "title": "Tiga prinsip",
+      "recipe": "list",
+      "enter": "blinds",
+      "bg": "solid",
+      "textfx": "reveal",
+      "fx": {
+        "network": 0.7
+      },
+      "heading": "Tiga prinsip presentasi sinematik",
+      "items": [
+        {
+          "title": "Satu ide per layar",
+          "text": "Detail pindah ke catatan pembicara."
+        },
+        {
+          "title": "Gerak punya arti",
+          "text": "Transisi menandai perubahan, bukan hiasan."
+        },
+        {
+          "title": "Data jadi adegan",
+          "text": "Angka diperlihatkan tumbuh, bukan ditempel."
+        }
+      ],
+      "notes": [
+        "Transisi tirai horizontal (blinds), judul dibuka dengan blok warna (reveal), jaringan node di latar."
+      ]
+    },
+    {
+      "id": "alur",
+      "title": "Alur",
+      "recipe": "timeline",
+      "enter": "slide",
+      "bg": "dotgrid",
+      "textfx": "underline",
+      "heading": "Dari ide sampai **panggung**",
+      "events": [
+        {
+          "date": "01",
+          "label": "Ambil isi sumber",
+          "text": "PPTX, PDF, atau outline."
+        },
+        {
+          "date": "02",
+          "label": "Temukan **cerita**",
+          "text": "Satu kalimat inti."
+        },
+        {
+          "date": "03",
+          "label": "Sutradarai adegan",
+          "text": "Resep, transisi, efek."
+        },
+        {
+          "date": "04",
+          "label": "Presentasikan",
+          "text": "Satu file HTML."
+        }
+      ],
+      "notes": [
+        "Transisi geser dengan motion blur, latar titik-titik bergelombang."
+      ]
+    },
+    {
+      "id": "grafik",
+      "title": "Grafik",
+      "recipe": "chart",
+      "enter": "hexagon",
+      "bg": "waves",
+      "type": "line",
+      "heading": "Grafik yang tumbuh di depan mata",
+      "suffix": "",
+      "points": [
+        {
+          "label": "Q1",
+          "value": 20
+        },
+        {
+          "label": "Q2",
+          "value": 28
+        },
+        {
+          "label": "Q3",
+          "value": 35
+        },
+        {
+          "label": "Q4",
+          "value": 49
+        }
+      ],
+      "highlight": "max",
+      "note": "Data ilustrasi untuk contoh tema.",
+      "fx": {
+        "hud": "DATA // 2026"
+      },
+      "notes": [
+        "Transisi heksagon, bingkai HUD teknologi, gelombang biru di latar."
+      ]
+    },
+    {
+      "id": "kode",
+      "title": "Partikel",
+      "recipe": "particles",
+      "enter": "zoomblur",
+      "bg": "none",
+      "texts": [
+        "DECK",
+        "2026"
+      ],
+      "captions": [
+        "Tema biru brand",
+        "Tema **sinematik**"
+      ],
+      "fx": {
+        "coderain": 0.5
+      },
+      "notes": [
+        "Transisi zoom blur, partikel membentuk teks di atas hujan kode biner biru."
+      ]
+    },
+    {
+      "id": "beda",
+      "title": "Bedanya",
+      "recipe": "compare",
+      "enter": "swap",
+      "bg": "solid",
+      "palette": "cendekia-light",
+      "textfx": "pop",
+      "heading": "Slide biasa vs adegan",
+      "left": {
+        "tag": "Sebelum",
+        "title": "Slide",
+        "points": [
+          "Judul + 6 bullet",
+          "Muncul sekaligus",
+          "Dibaca"
+        ]
+      },
+      "right": {
+        "tag": "Sesudah",
+        "title": "Adegan",
+        "points": [
+          "Satu kalimat besar",
+          "Muncul per ketukan",
+          "Diingat"
+        ]
+      },
+      "verdict": "Isi sama. **Pengalaman** berbeda.",
+      "notes": [
+        "Palet terang (cendekia-light), transisi tukar kartu 3D, kata muncul memantul (pop)."
+      ]
+    },
+    {
+      "id": "lama",
+      "title": "Cara lama",
+      "recipe": "statement",
+      "enter": "tvoff",
+      "bg": "mesh",
+      "palette": "cendekia-deep",
+      "align": "center",
+      "textfx": "outline",
+      "lines": [
+        "Matikan cara **lama**."
+      ],
+      "notes": [
+        "Transisi TV dimatikan, teks muncul dari garis tepi lalu terisi."
+      ]
+    },
+    {
+      "id": "skala",
+      "title": "Skala",
+      "recipe": "scale",
+      "enter": "wind",
+      "bg": "stars",
+      "warp": 0.01,
+      "by": "radius",
+      "unit": " km",
+      "items": [
+        {
+          "label": "Bumi",
+          "value": 6371
+        },
+        {
+          "label": "Jupiter",
+          "value": 69911
+        },
+        {
+          "label": "Matahari",
+          "value": 696340
+        }
+      ],
+      "notes": [
+        "Transisi tertiup angin (wind)."
+      ]
+    },
+    {
+      "id": "kutipan",
+      "title": "Kutipan",
+      "recipe": "quote",
+      "enter": "diagonal",
+      "bg": "aurora",
+      "palette": "cendekia-deep",
+      "textfx": "blur",
+      "fx": {
+        "sparkles": 0.8,
+        "push": true
+      },
+      "text": "Penonton tidak mengingat apa yang kamu tunjukkan. Mereka mengingat apa yang mereka rasakan.",
+      "author": "Prinsip panggung",
+      "role": "contoh format kutipan",
+      "notes": [
+        "Sapuan diagonal bercahaya, huruf menajam satu per satu, kilau bintang, kamera maju pelan."
+      ]
+    },
+    {
+      "id": "penutup",
+      "title": "Terima kasih",
+      "recipe": "cover",
+      "enter": "split",
+      "art": "network",
+      "netX": 1620,
+      "align": "center",
+      "headline": "Terima **kasih**",
+      "subtitle": "[Nama Presenter] · [kontak]",
+      "fx": {
+        "lightleak": 0.6
+      },
+      "notes": [
+        "Layar terbelah atas-bawah, globe jaringan, light leak biru."
+      ]
+    }
+  ]
+}
