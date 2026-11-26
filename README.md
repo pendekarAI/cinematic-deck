@@ -48,10 +48,27 @@ Kirim PPTX, PDF, outline, catatan rapat, atau cukup topiknya. Claude membaca isi
 <td width="33%"><img src="docs/galeri/biru-kartu.jpg" width="100%" alt="Kartu dengan jaringan"><br><sub><b>Efek</b> · network (plexus)</sub></td>
 <td width="33%"><img src="docs/galeri/biru-grafik.jpg" width="100%" alt="Grafik dengan HUD"><br><sub><b>Efek</b> · HUD + latar gelombang</sub></td>
 </tr>
+<tr>
+<td width="33%"><img src="docs/galeri/cerita-menara.jpg" width="100%" alt="Adegan tower"><br><sub><b>Adegan cerita</b> · tower (grafik menembus slide)</sub></td>
+<td width="33%"><img src="docs/galeri/cerita-jangkar.jpg" width="100%" alt="Adegan anchor"><br><sub><b>Adegan cerita</b> · anchor (laut naik)</sub></td>
+<td width="33%"><img src="docs/galeri/cerita-putaran.jpg" width="100%" alt="Adegan loop"><br><sub><b>Adegan cerita</b> · loop (roda umpan balik)</sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/galeri/cerita-domino.jpg" width="100%" alt="Adegan dominoes"><br><sub><b>Adegan cerita</b> · dominoes (1,5× tiap langkah)</sub></td>
+<td width="33%"><img src="docs/galeri/cerita-kalender.jpg" width="100%" alt="Adegan calendar"><br><sub><b>Adegan cerita</b> · calendar (hari selebar isinya)</sub></td>
+<td width="33%"><img src="docs/galeri/cerita-lentera.jpg" width="100%" alt="Adegan lamp"><br><sub><b>Adegan cerita</b> · lamp (matahari terbit)</sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/galeri/cerita-bidik.jpg" width="100%" alt="Adegan aim"><br><sub><b>Adegan cerita</b> · aim (meleset 1°)</sub></td>
+<td width="33%"><img src="docs/galeri/cerita-dua-arah.jpg" width="100%" alt="Adegan divide"><br><sub><b>Adegan cerita</b> · divide (garis bisa diseret)</sub></td>
+<td width="33%"><img src="docs/galeri/cerita-kurva.jpg" width="100%" alt="Adegan curve"><br><sub><b>Adegan cerita</b> · curve ("Anda di sini")</sub></td>
+</tr>
 </table>
 
 **Efek yang tersedia:**
-Total lebih dari 80 efek:
+Total lebih dari 100 efek:
+- **11 adegan cerita** (metafora yang bergerak per klik): `tower` grafik yang menembus atap slide, `anchor` perahu berjangkar saat laut naik, `loop` roda umpan balik, `swarm` satu agen menjadi ribuan + penghitung waktu nyata, `dominoes` domino 1,5× tiap langkah, `calendar` hari selebar isinya, `lamp` lentera lalu matahari terbit, `selectall` salinan berlipat lalu "Pilih Semua", `aim` meleset satu derajat pada sumbu logaritmik, `divide` dua dunia dengan garis yang bisa diseret, `curve` kurva eksponensial "Anda di sini".
+- **6 tampilan film (`post`):** film, dream, crisp, noir, neon, dawn. Isinya bloom, halation, aberasi kromatik, kurva tone, dan grading warna per adegan.
 - **36 transisi.**
   - *Sinematik:* shatter, burn, filmburn, glitch, warp, liquid, melt, ripple, gridflip, doorway, cube, blocks, dots, clock, orbs, iris, blinds, swap, zoomblur, wind, split, hexagon, diagonal, tvoff, slide.
   - *Klasik:* fade, tear, slam, wash, line, portal-in, portal-out, daybreak, fold, flaps, cut.
@@ -61,7 +78,7 @@ Total lebih dari 80 efek:
 - **5 seni sampul:** ridge, orbit, wave, bubbles, network.
 - **Lainnya:** odometer, lampu sorot, logo di sampul.
 
-Semua efek cahaya mengikuti warna palet. Palet `cendekia`, `cendekia-deep`, dan `cendekia-light` membuat seluruh deck berwarna brand biru; contohnya ada di [`examples/tema-biru-brand`](examples/tema-biru-brand). Katalog lengkap: [effects.md](plugin/skills/cinematic-deck-by-megabagus/references/effects.md).
+Semua efek cahaya mengikuti warna palet. Palet `cendekia`, `cendekia-deep`, dan `cendekia-light` membuat seluruh deck berwarna brand biru; contohnya ada di [`examples/tema-biru-brand`](examples/tema-biru-brand). Kesebelas adegan cerita dipakai bersama di [`examples/kisah-eksponensial`](examples/kisah-eksponensial). Katalog lengkap: [effects.md](plugin/skills/cinematic-deck-by-megabagus/references/effects.md).
 
 ## Cara kerjanya
 
@@ -126,12 +143,13 @@ claude plugin marketplace update megabagus-cinematic-deck
 |---|---|
 | [`plugin/skills/cinematic-deck-by-megabagus/SKILL.md`](plugin/skills/cinematic-deck-by-megabagus/SKILL.md) | Instruksi utama untuk Claude: alur kerja, prinsip, pemetaan isi → adegan |
 | [`…/assets/engine.html`](plugin/skills/cinematic-deck-by-megabagus/assets/engine.html) | Mesin presentasi satu file. Buka langsung di browser untuk demo semua efek |
-| [`…/references/recipes.md`](plugin/skills/cinematic-deck-by-megabagus/references/recipes.md) | Skema 13 jenis adegan, transisi, latar, palet |
+| [`…/references/recipes.md`](plugin/skills/cinematic-deck-by-megabagus/references/recipes.md) | Skema 24 jenis adegan (termasuk 11 adegan cerita), `post`, transisi, latar, palet |
 | [`…/references/effects.md`](plugin/skills/cinematic-deck-by-megabagus/references/effects.md) | Katalog efek fantastis dan sumber risetnya |
 | [`…/references/storytelling.md`](plugin/skills/cinematic-deck-by-megabagus/references/storytelling.md) | Cara menulis ulang slide membosankan menjadi adegan |
 | [`…/references/custom-scenes.md`](plugin/skills/cinematic-deck-by-megabagus/references/custom-scenes.md) | Membuat adegan khusus (`Cinema.recipe`) |
 | [`…/scripts/extract_pptx.py`](plugin/skills/cinematic-deck-by-megabagus/scripts/extract_pptx.py) | PPTX → outline JSON + gambar (termasuk data chart & catatan) |
 | [`…/scripts/build_deck.py`](plugin/skills/cinematic-deck-by-megabagus/scripts/build_deck.py) | deck.json → HTML, dengan validasi |
+| [`examples/kisah-eksponensial`](examples/kisah-eksponensial) | 13 adegan yang memakai kesebelas adegan cerita + tampilan film. Buka [`kisah-eksponensial.html`](examples/kisah-eksponensial/kisah-eksponensial.html) |
 | [`examples/tema-biru-brand`](examples/tema-biru-brand) | Contoh palet brand biru (cendekia) dengan semua efek paket 3. Buka [`tema-biru-brand.html`](examples/tema-biru-brand/tema-biru-brand.html) |
 | [`examples/perjalanan-kopi`](examples/perjalanan-kopi) | Contoh nyata: PPTX 5 slide → 10 adegan, dengan 3 adegan khusus. Buka [`perjalanan-kopi-sinematik.html`](examples/perjalanan-kopi/perjalanan-kopi-sinematik.html) |
 

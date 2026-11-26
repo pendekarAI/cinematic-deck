@@ -19,7 +19,13 @@ RECIPES = {
     'cover': ['headline|title'], 'boring': [], 'statement': ['lines|text'], 'counter': ['items|value'], 'chart': ['points'],
     'timeline': ['events'], 'list': ['items'], 'scale': ['items'], 'quote': ['text'],
     'image': ['src'], 'particles': ['texts|text'], 'compare': ['left', 'right'], 'custom': ['html'],
+    # pack 4 story scenes
+    'tower': ['points'], 'anchor': [], 'loop': [], 'swarm': [], 'dominoes': [], 'calendar': [], 'lamp': ['lights'],
+    'selectall': [], 'aim': [], 'divide': ['left', 'right'], 'curve': [],
 }
+POSTS = {'film', 'dream', 'crisp', 'noir', 'neon', 'dawn'}
+POSTKEYS = {'preset', 'bloom', 'threshold', 'radius', 'halation', 'ca', 'tone', 'exposure', 'contrast', 'saturation', 'lift', 'gain', 'grain', 'vignette'}
+STORY = ('tower', 'anchor', 'loop', 'swarm', 'dominoes', 'calendar', 'lamp', 'selectall', 'aim', 'curve', 'divide')
 TRANSITIONS = {'cut', 'fade', 'wash', 'slam', 'tear', 'fold', 'flaps', 'portal-in', 'portal-out', 'daybreak', 'line',
                'shatter', 'burn', 'glitch', 'liquid', 'cube', 'warp',
                'doorway', 'gridflip', 'melt', 'blocks', 'dots', 'clock', 'filmburn', 'ripple',
@@ -99,6 +105,23 @@ def validate(deck, base_dir, custom_names):
             warns.append(f'{tag}: cover logo "{s["logo"]}" not found next to the deck JSON')
         if fx.get('letterbox') and s.get('recipe') in ('list', 'compare', 'chart', 'timeline'):
             warns.append(f'{tag}: letterbox bars cover the top/bottom 110px — headings or notes in "{s.get("recipe")}" may be hidden')
+        pst = s.get('post')
+        if isinstance(pst, str) and pst not in POSTS:
+            warns.append(f'{tag}: unknown post preset "{pst}" (use {sorted(POSTS)})')
+        elif isinstance(pst, dict):
+            for k in pst:
+                if k not in POSTKEYS:
+                    warns.append(f'{tag}: unknown post key "{k}" (use {sorted(POSTKEYS)})')
+            if pst.get('preset') and pst['preset'] not in POSTS:
+                warns.append(f'{tag}: unknown post preset "{pst["preset"]}"')
+        if r in STORY:
+            for j, cp in enumerate(s.get('captions') or []):
+                if cp and words(cp) > 18:
+                    warns.append(f'{tag}: captions.{j} has {words(cp)} words — keep one short sentence per beat, put the rest in notes')
+        if r == 'tower' and len(s.get('points') or []) < 3:
+            warns.append(f'{tag}: tower needs at least 3 points to read as a trend')
+        if r == 'divide' and s.get('sweep') is not None and not isinstance(s.get('sweep'), int):
+            warns.append(f'{tag}: divide.sweep must be a beat number')
         b = s.get('bg')
         if b and b not in BGS:
             warns.append(f'{tag}: unknown bg "{b}"')

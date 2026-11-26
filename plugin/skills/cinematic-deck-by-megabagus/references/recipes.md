@@ -4,6 +4,8 @@
 1. Struktur deck
 2. Field umum setiap adegan
 3. Resep: cover · statement · counter · chart · timeline · list · scale · quote · image · particles · compare · custom · boring (opsional)
+   3b. Adegan cerita: tower · anchor · loop · swarm · dominoes · calendar · lamp · selectall · aim · divide · curve
+   3c. Tampilan film (`post`)
 4. Transisi (`enter`)
 5. Latar (`bg`)
 6. Palet & font
@@ -45,6 +47,9 @@
 | `fx` | efek adegan: `grain`, `vignette`, `lightleak`, `tilt`, `marquee`, `burst`, `letterbox`, `godrays`, `flare`, `weather`, `push`, `focus`, `bubbles`, `network`, `coderain`, `sparkles`, `rings`, `hud` (lihat effects.md) |
 | `textfx` | efek teks: `scramble`, `type`, `glitch`, `marker`, `shine`, `flap`, `blur`, `neon`, `wave`, `gradient`, `reveal`, `outline`, `pop`, `underline`, `none` (lihat effects.md) |
 | `warp` | kecepatan latar `stars`/`grid` (stars: 0.005–0.3; grid: 0.1–1) |
+| `post` | tampilan film per adegan: nama preset (`film`, `dream`, `crisp`, `noir`, `neon`, `dawn`) atau objek (§3c) |
+| `captions` | khusus adegan cerita (§3b): satu kalimat pendek per beat; `null` = tanpa teks di beat itu |
+| `source` | khusus adegan cerita: baris sumber kecil di kiri bawah (mis. "Data ilustrasi") |
 
 Teks di layar mendukung `**kata**` (warna aksen) dan `\n` (baris baru).
 
@@ -167,6 +172,108 @@ Beat: kiri → kanan → kesimpulan. Maksimal 5 poin per sisi, masing-masing sek
   "html":"<div class='col'><div class='display words' data-b='0' style='font-size:120px'>Halo</div><div class='text' data-b='1' style='font-size:40px'>dunia</div></div>" }
 ```
 Atribut beat: `data-b="n"` (muncul di beat n), `data-u="n"` (hilang setelah beat n), `data-d="n"` (meredup setelah beat n). Teks di dalam `html` tidak bisa diedit di mode edit, karena tidak ada field data yang dirujuk; untuk teks yang perlu sering diubah user, pakai resep bawaan atau resep kustom dengan `data-k`. Kelas siap pakai: `col`, `center`, `stack`, `flow`, `display`, `serif`, `text`, `mono`, `kicker`, `heading`, `words` (animasi per kata, isi teks polos), `sub` (muncul sedikit terlambat), `acc`. Untuk logika atau animasi canvas, pakai resep kustom (`custom-scenes.md`).
+
+---
+
+## 3b. Adegan cerita (paket 4)
+Sebelas adegan bergambar yang masing-masing menyampaikan **satu metafora** lewat gerak. Semuanya memakai `captions` (satu kalimat ≤ 18 kata per beat, muncul di atas dan berganti tiap beat) dan `source` opsional. Warna mengikuti palet. Contoh lengkap: `assets/examples/eksponensial/deck.json`. Label kecil yang digambar di canvas (angka sumbu, label domino, dll.) tidak bisa diedit dengan E; `captions`, label `lights`, `labels` kurva, judul `divide`, dan `ticker` bisa.
+
+### `tower` — grafik yang menembus atap slide
+```json
+{ "recipe":"tower", "points":[{"label":"Jan","value":1,"tick":"Jan"}, …, {"label":"Okt","value":210,"tick":"Okt"}],
+  "split":6, "projection":{"label":"Tren berlanjut","value":900,"tick":"Des","x":11},
+  "suffix":" rb", "frameLabel":"Skala linear", "captions":["Grafiknya terlihat wajar.","Lalu titiknya keluar dari slide.","Kalau trennya bertahan…","Semua yang lama ada di lantai."] }
+```
+Beat: (0) `split` titik pertama di dalam bingkai normal → (1) sisanya muncul, garis memecah atap bingkai, kamera naik mengejar titik terakhir → (2) garis putus-putus ke `projection` (hanya jika ada) → (3) kamera mundur: semua data lama tampak rata di lantai. Opsional `frameMax` (batas atas bingkai), `prefix`, `x` per titik (posisi horizontal numerik). Cocok untuk pertumbuhan eksponensial atau "angka yang tidak muat lagi".
+
+### `anchor` — perahu berjangkar, laut naik
+```json
+{ "recipe":"anchor", "labels":{"boat":"Perkiraan kita","sea":"Perubahan","chain":"Asumsi lama"},
+  "captions":["Kita menebak besok mirip hari ini.","Lautnya naik. Rantainya tetap sama panjang.","Lepaskan jangkarnya."] }
+```
+3 beat tetap: laut tenang → air naik dan rantai menahan perahu di bawah air (ada gelembung) → rantai lepas, perahu naik ke permukaan. Opsional `waterFrom`/`waterTo` (y piksel), `anchorX`, `boatX`, `chain`. Metafora: asumsi lama, bias anchoring, melepas cara lama.
+
+### `loop` — roda gigi yang saling mempercepat
+```json
+{ "recipe":"loop", "teeth":26, "highlight":1, "ratio":2,
+  "captions":["Satu roda.","Satu gigi menyala.","Roda kecil dua kali lebih cepat.","Lalu putarannya saling mempercepat."] }
+```
+4 beat tetap: roda besar → `highlight` gigi menyala (label `highlightLabel`, default "1/26") → roda kecil bergigi dengan rasio `ratio` (label `ratioLabel`) → cincin putus-putus menutup dan putaran makin cepat. Caption tampil di kolom kiri. Metafora: umpan balik, otomatisasi, flywheel.
+
+### `swarm` — satu agen menjadi ribuan
+```json
+{ "recipe":"swarm", "counts":[1,1000,30000], "labels":["Satu agen.","Seribu sekaligus.","Tiga puluh ribu sekaligus."],
+  "ticker":{"label":"Sejak slide ini dibuka, total jam kerja mereka:","unit":"jam","rate":8.33} }
+```
+Satu beat per angka di `counts`: angka besar di kiri atas menghitung naik secara logaritmik, partikel mengalir mengikuti medan aliran (maks. `max`, default 12.000 titik digambar). `ticker` (opsional) adalah penghitung waktu nyata di kanan atas: `rate` × detik sejak beat `ticker.beat` (default beat terakhir). Hitung `rate` dengan jujur.
+
+### `dominoes` — tiap domino 1,5× lebih besar
+```json
+{ "recipe":"dominoes", "steps":30, "ratio":1.5, "h0":0.01, "duration":11, "milestones":[1,10,20,30],
+  "refs":[{"label":"Manusia","h":1.7},{"label":"Burj Khalifa","h":828}], "captions":["…","Dorong yang pertama.","Dorongan sama, rasio sama, tiga puluh kali."] }
+```
+3 beat tetap: domino pertama + panah dorong → rantai roboh selama `duration` detik sementara kamera terus mundur, label di `milestones` (nomor langkah) muncul dengan tinggi aslinya (`h0` dalam meter) → kamera mundur penuh. `refs` adalah garis tinggi pembanding (meter). Label "Langkah" bisa diganti lewat `stepLabel`.
+
+### `calendar` — hari diukur dari isinya
+```json
+{ "recipe":"calendar", "year":2027, "weights":[["01-01",1],["07-01",40],["12-31",1000]],
+  "marks":[{"date":"07-01","label":"40 hari dalam sehari"}], "zoomDate":"12-31", "innerLabel":"hampir tiga tahun biasa",
+  "captions":["Kalender biasa.","Ukur setiap hari dari isinya.","…","…"] }
+```
+Beat: 365 kotak sama besar → lebar tiap hari sebanding `weights` (interpolasi logaritmik antartitik; `fitMonth` = bulan yang pas selebar layar, default Mei) → `marks` disorot (jika ada) → `zoomDate` membesar memenuhi layar dan berisi kalender setahun penuh. Tandai sebagai ilustrasi bila bobotnya model, bukan data.
+
+### `lamp` — lentera di padang gelap, lalu matahari terbit
+```json
+{ "recipe":"lamp", "lights":[{"label":"Satu orang","r":150,"x":620,"y":790},{"label":"Seorang jenius","r":178,"x":1120,"y":790},
+  {"label":"Semua orang bersama","r":360,"x":880,"y":760,"kind":"crowd","beat":2}], "sun":{"label":"Cakrawala baru","x":1480}, "captions":[…] }
+```
+Tiap lentera muncul di beat urutannya (atau `beat`), menerangi kolam cahaya berjari-jari `r` di lanskap prosedural (pohon, rumah, jalan; ikut palet). `kind:"crowd"` menggambar kerumunan. `sun` (opsional) terbit di beat terakhir dan menerangi seluruh padang. Label lentera kecil otomatis hilang saat lentera yang jauh lebih besar menyala. Opsional `horizon`, `seed`.
+
+### `selectall` — salinan yang menyalin dirinya, lalu "Pilih semua"
+```json
+{ "recipe":"selectall", "unit":"pabrik", "selectLabel":"Pilih Semua",
+  "steps":[{"rate":0.5,"label":"×2 setiap 1.000 tahun"},{"rate":1.6,"label":"×2 setiap 20 tahun"},{"rate":5,"label":"×2 setiap bulan"}], "captions":[…] }
+```
+Satu beat per `steps`: jumlah ikon pabrik berlipat dua dengan laju `rate` (kali lipat per detik di layar, bukan waktu nyata), kotak seleksi bergaris semut mengikutinya. Beat terakhir (`selectAll:false` untuk mematikan): seleksi melebar ke seluruh layar, matahari masuk, menu "Pilih Semua · Ctrl+A" muncul.
+
+### `aim` — meleset satu derajat
+```json
+{ "recipe":"aim", "angle":1,
+  "milestones":[{"label":"10 m","distance":10},{"label":"Bulan","distance":3.844e8,"size":3.4748e6},{"label":"Bintang terdekat","distance":4.0175e16}],
+  "captions":["Bidikan yang hampir benar.","Di 10 meter: 17 cm.","Di Bulan: hampir dua kali lebarnya.","Di bintang terdekat: ribuan AU.","Mungkin tak ada percobaan kedua."] }
+```
+Sumbu jarak logaritmik; garis bidikan yang meleset `angle` derajat melengkung menjauh. Beat 0 hanya garis lurus, lalu satu beat per `milestones` (kamera mundur, kurung "meleset …" dihitung otomatis = tan(angle) × jarak; timpa dengan `miss`). `size` (meter) menggambar sasaran seukuran aslinya relatif terhadap jarak meleset. Kata "meleset" bisa diganti lewat `missWord`. Default milestones sudah berisi 10 m, Bulan, bintang terdekat.
+
+### `divide` — dua dunia dengan garis yang bisa diseret
+```json
+{ "recipe":"divide", "left":{"tag":"Meleset sedikit","title":"Kekuatan sama.","tone":"dim"},
+  "right":{"tag":"Tepat sasaran","title":"Arah berbeda.","tone":"bright"}, "split":0.5, "sweep":1, "captions":[null,"Seret garis di tengah."] }
+```
+Gambar yang sama dua kali dengan nada berbeda (`tone`: `dim`, `bright`, `cold`, `warm`, `none`, atau CSS `filter` sendiri). Tanpa `image`, dipakai ilustrasi teluk-kota prosedural (`mood` dim menambah asap). Isi `image` (sama untuk keduanya) atau `left.image`/`right.image` untuk foto sebelum/sesudah. Presenter bisa menyeret garis tengah dengan mouse (tidak memicu slide berikutnya). `sweep` = nomor beat ketika garis otomatis menyapu ke kiri lalu kembali.
+
+### `curve` — "Anda di sini" di kaki kurva eksponensial
+```json
+{ "recipe":"curve", "here":"Anda di sini", "labels":[{"label":"Domino ke-30"},{"label":"Setahun dalam sehari"}],
+  "captions":["Inilah hari ini.","Lihat ke atas. Dindingnya sudah dimulai."] }
+```
+Beat 0: kurva utuh terlihat seperti dinding, lalu titik meluncur turun dan kamera mendekat ke "hari ini" (`today`, 0–1, default 0.72) yang tampak datar. Beat 1: kamera menengadah; `labels` (mis. adegan-adegan sebelumnya) muncul di sepanjang dinding. Opsional `steepness` (default 12), `lookUp` (default 6). Cocok sebagai adegan rangkuman sebelum penutup.
+
+## 3c. Tampilan film (`post`)
+Lapisan *color grading* per adegan, mirip pasca-produksi film: **bloom** (bagian terang berpendar), **halation** (pendar berwarna aksen di sekitar highlight), **chromatic aberration** (pinggiran RGB bergeser), kurva **tone** filmis, serta exposure/contrast/saturation dan *lift/gain* warna.
+```json
+"post": "film"
+"post": { "preset":"dream", "bloom":0.4, "ca":1, "lift":[0.01,0.0,0.03] }
+```
+| Preset | Rasa |
+|---|---|
+| `film` | bloom halus + halation + aberasi tipis + kurva S; aman untuk hampir semua adegan |
+| `dream` | pendar lembut, bayangan kebiruan; kenangan, visi, harapan |
+| `crisp` | kontras dan saturasi naik, bloom tipis; data dan grafik |
+| `noir` | hitam-putih kontras, grain tebal; masa lalu, krisis |
+| `neon` | bloom kuat + aberasi lebar; teknologi, malam |
+| `dawn` | hangat-terang, halation; matahari terbit, harapan |
+
+Kunci objek: `bloom` (0–1), `threshold` (0–0.95, kecerahan mulai berpendar), `radius` (px), `halation` (0–1), `ca` (px), `tone` (`"film"`), `exposure`, `contrast`, `saturation`, `lift` / `gain` (`[r,g,b]`, 0–1), `grain`, `vignette`. Bloom memakai filter SVG pada seluruh adegan: pakai di 2–5 adegan kunci, bukan di semua.
 
 ---
 

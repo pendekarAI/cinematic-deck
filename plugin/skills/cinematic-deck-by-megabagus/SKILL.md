@@ -1,6 +1,6 @@
 ---
 name: cinematic-deck-by-megabagus
-description: Ubah slide apa pun (PPTX, PDF, outline teks, catatan rapat, atau sekadar topik) menjadi presentasi sinematik layar penuh dalam satu file HTML — gaya "The Last Boring Slide": dibuka dengan sampul sinematik (judul raksasa di atas seni latar bergerak) lalu berlanjut ke adegan dengan tipografi raksasa, angka yang menghitung atau berputar seperti odometer, grafik yang tumbuh lalu "jujur" berubah skala, partikel yang membentuk teks, zoom perbandingan skala, transisi pecah kaca/terbakar/film terbakar/glitch/hiperspasi/meleleh/tetesan air/pintu terbuka/ubin membalik/kubus 3D, teks papan bandara/neon/terdekode/terketik, bingkai sinemaskop, kilau lensa anamorfik, berkas cahaya, hujan/salju/bara, light leak, confetti, grain film, catatan pembicara dan mode presenter. Gunakan skill ini setiap kali user ingin presentasi yang "spektakuler", "sinematik", "wow", "tidak membosankan", "kayak keynote", ingin "mempercantik/meng-upgrade/mengubah tampilan" slide, atau mengirim file .pptx/.pdf dan ingin hasilnya jauh lebih memukau — walau tidak menyebut kata sinematik. Juga untuk permintaan bahasa Inggris seperti "turn my slides into a stunning cinematic presentation" atau "make this deck look amazing".
+description: Ubah slide apa pun (PPTX, PDF, outline teks, catatan rapat, atau sekadar topik) menjadi presentasi sinematik layar penuh dalam satu file HTML — gaya "The Last Boring Slide": dibuka dengan sampul sinematik (judul raksasa di atas seni latar bergerak) lalu berlanjut ke adegan dengan tipografi raksasa, angka yang menghitung atau berputar seperti odometer, grafik yang tumbuh lalu "jujur" berubah skala, partikel yang membentuk teks, zoom perbandingan skala, adegan cerita bergerak (grafik yang menembus atap slide, perahu berjangkar saat laut naik, roda umpan balik, kawanan ribuan agen, domino 1,5×, kalender yang membengkak, lentera lalu matahari terbit, "pilih semua", meleset satu derajat, dua dunia dengan garis yang bisa diseret, kurva eksponensial "Anda di sini"), tampilan film bloom/halation/aberasi kromatik, transisi pecah kaca/terbakar/film terbakar/glitch/hiperspasi/meleleh/tetesan air/pintu terbuka/ubin membalik/kubus 3D, teks papan bandara/neon/terdekode/terketik, bingkai sinemaskop, kilau lensa anamorfik, berkas cahaya, hujan/salju/bara, light leak, confetti, grain film, catatan pembicara dan mode presenter. Gunakan skill ini setiap kali user ingin presentasi yang "spektakuler", "sinematik", "wow", "tidak membosankan", "kayak keynote", ingin "mempercantik/meng-upgrade/mengubah tampilan" slide, atau mengirim file .pptx/.pdf dan ingin hasilnya jauh lebih memukau — walau tidak menyebut kata sinematik. Juga untuk permintaan bahasa Inggris seperti "turn my slides into a stunning cinematic presentation" atau "make this deck look amazing".
 ---
 
 # Cinematic Deck
@@ -52,6 +52,17 @@ Satu slide sumber bisa menjadi 0, 1, atau 2 adegan. Target umum: 8–16 adegan u
 | Kutipan atau testimoni | `quote` | Huruf serif miring yang besar |
 | Foto yang kuat | `image` | Layar penuh dengan efek Ken Burns |
 | Tahun atau kata simbolis | `particles` | Ribuan partikel membentuk teks lalu berubah wujud |
+| Data yang melonjak / tidak muat grafik | `tower` | Titik terakhir menembus atap slide; kamera naik, lalu mundur |
+| Asumsi lama, bias, "melepaskan" | `anchor` | Laut naik, rantai menahan perahu, lalu dilepas |
+| Umpan balik, flywheel, otomatisasi | `loop` | Roda gigi, gigi menyala, putaran makin cepat |
+| Skala orang/agen/pengguna | `swarm` | Satu titik → ribuan, angka menghitung, penghitung waktu nyata |
+| Efek majemuk, langkah kecil → hasil besar | `dominoes` | Tiap domino 1,5×; kamera terus mundur |
+| Percepatan dalam waktu | `calendar` | Hari selebar isinya; satu hari berisi setahun |
+| Wawasan, pengetahuan, jangkauan | `lamp` | Lentera di padang gelap, lalu matahari terbit |
+| Replikasi, ekspansi | `selectall` | Ikon berlipat ganda, lalu "Pilih Semua" |
+| Arah/tujuan, kesalahan kecil membesar | `aim` | Meleset 1° pada sumbu jarak logaritmik |
+| Dua skenario / sebelum-sesudah visual | `divide` | Satu gambar dua nada, garis bisa diseret |
+| Rangkuman "kita masih di awal" | `curve` | Turun ke kaki kurva eksponensial, lalu menengadah |
 | Diagram khusus | `custom` atau resep kustom | Lihat `references/custom-scenes.md` |
 | Penutup / tanya jawab | `cover` dengan `art` yang sama seperti pembuka, `align:"center"` | Bingkai penutup yang setara megahnya dengan pembuka |
 
@@ -61,7 +72,9 @@ Satu slide sumber bisa menjadi 0, 1, atau 2 adegan. Target umum: 8–16 adegan u
 
 **Template putih `boring`** adalah gimmick opsional ("template membosankan yang pecah"). Pakai **hanya** jika user memintanya secara eksplisit, dan tidak pernah sebagai adegan pertama. Taruh setelah sampul, misalnya sebagai "contoh slide lama" sebelum disobek dengan transisi `tear`.
 
-Skema lengkap setiap resep, transisi, latar, dan palet ada di **`references/recipes.md`**. Baca sebelum menulis JSON.
+**Adegan cerita** (`tower` … `curve`, paket 4) adalah metafora bergerak, bukan sekadar tata letak. Pakai 3–5 saja per deck di inti argumen, masing-masing dengan `captions` pendek per beat. Angka di dalamnya harus dari sumber; bila hanya ilustrasi, isi `source: "Data ilustrasi"`. **`post`** (`film`, `dream`, `crisp`, `noir`, `neon`, `dawn`) memberi bloom, halation, aberasi kromatik, dan grading warna seperti film; pasang di 2–5 adegan kunci (mis. `film` di sampul & penutup, `crisp` di grafik).
+
+Skema lengkap setiap resep, transisi, latar, palet, dan `post` ada di **`references/recipes.md`**. Baca sebelum menulis JSON.
 
 ### 4. Tulis `deck.json`
 - Adegan pertama = `cover`, dan isinya harus terlihat selesai tanpa diklik: judul, subjudul, kicker, serta nama/tanggal jika ada di sumber. Validator memberi peringatan jika adegan pertama bukan `cover`.
@@ -108,7 +121,7 @@ Yang **tidak** bisa diedit dengan cara ini: tulisan yang digambar di canvas (lab
 Saat menulis resep kustom, beri `data-k="<field>"` pada setiap elemen teks yang berasal dari data adegan agar ikut bisa diedit (lihat `references/custom-scenes.md`).
 
 ## Batasan yang perlu jujur disampaikan
-- Referensi aslinya memakai WebGL/three.js dengan shader khusus per adegan (laut, menara, kebun). Mesin ini memakai Canvas 2D + CSS: ringan, satu file, dan bisa dipakai untuk konten apa pun, tapi bukan replika 1:1. Adegan 3D khusus bisa ditambahkan lewat resep kustom (`references/custom-scenes.md`).
+- Referensi aslinya memakai WebGL/three.js dengan shader khusus per adegan. Semua idenya (menara grafik, perahu berjangkar, roda, kawanan, domino, kalender, lentera, select-all, sudut satu derajat, dua dunia, kurva, plus bloom/halation/grading) sudah ditulis ulang di mesin ini dengan Canvas 2D + CSS + filter SVG: ringan, satu file, mengikuti palet, dan bisa diisi konten apa pun. Hasilnya bergaya 2.5D, bukan 3D penuh. Adegan 3D khusus bisa ditambahkan lewat resep kustom (`references/custom-scenes.md`).
 - Font diambil dari Google Fonts (Unbounded, Geist, Geist Mono, Newsreader). Tanpa internet, tampilan jatuh ke font sistem.
 - Hasilnya HTML, bukan PPTX. Jika user butuh .pptx, pakai skill `pptx` dan jelaskan bahwa gerakan sinematiknya tidak ikut.
 
@@ -118,10 +131,11 @@ Skill ini dipasang sebagai plugin dari repo [pendekarAI/cinematic-deck](https://
 ## Isi skill
 - `assets/engine.html`: mesin, sekaligus demo (buka langsung untuk melihat semua resep).
 - `assets/example-deck.json`: deck etalase yang sengaja memakai hampir semua efek (validator memberi peringatan "terlalu banyak transisi besar"). Deck nyata harus lebih hemat, seperti contoh kopi.
+- `assets/examples/eksponensial/deck.json`: contoh 13 adegan yang memakai kesebelas adegan cerita dan `post` dengan palet `cendekia`.
 - `assets/examples/kopi/`: contoh nyata dari PPTX 5 slide → 10 adegan, termasuk tiga resep kustom (`custom.js`: profil gunung dengan zona ketinggian, bar sangrai dengan gradien warna asli, stempel). Tiru polanya ketika sumber punya diagram khusus.
 - `scripts/extract_pptx.py`: PPTX → outline.json + media (hanya pustaka standar Python).
 - `scripts/build_deck.py`: deck.json → HTML, dengan validasi.
 - `references/recipes.md`: skema semua resep, transisi, latar, dan palet.
 - `references/storytelling.md`: cara menulis ulang slide membosankan menjadi adegan, dengan contoh sebelum/sesudah.
 - `references/custom-scenes.md`: API `Cinema.recipe` untuk adegan khusus.
-- `references/effects.md`: katalog 80+ efek (36 transisi, 14 efek teks, 16 efek adegan, 8 latar, 5 seni sampul, odometer, lampu sorot), kapan memakainya, cara memeriksanya, dan sumber risetnya.
+- `references/effects.md`: katalog 100+ efek (36 transisi, 14 efek teks, 16 efek adegan, 11 adegan cerita, 6 preset tampilan film, 8 latar, 5 seni sampul, odometer, lampu sorot), kapan memakainya, cara memeriksanya, dan sumber risetnya.

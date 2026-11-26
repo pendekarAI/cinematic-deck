@@ -8,6 +8,7 @@ Semua efek di bawah sudah ada di `assets/engine.html` dan dipanggil dari `deck.j
 1. Transisi besar (`enter`)
 2. Efek teks (`textfx`)
 3. Efek adegan (`fx`)
+3b. Adegan cerita & tampilan film (paket 4)
 4. Penghitung odometer
 5. Resep pemakaian per suasana
 6. Memeriksa efek (mode freeze)
@@ -99,6 +100,27 @@ Maksimal 2 overlay cahaya/cuaca/ambien (`lightleak`, `godrays`, `flare`, `weathe
 
 **Alat presenter:** tekan **L** untuk lampu sorot. Layar menjadi gelap kecuali lingkaran terang yang mengikuti mouse, berguna untuk menunjuk bagian grafik.
 
+## 3b. Adegan cerita & tampilan film (paket 4)
+Adegan cerita adalah **resep** (bukan efek tempelan): satu metafora visual yang bergerak per beat. Skema lengkap di `recipes.md` §3b. Pakai paling banyak 3–5 per deck, di bagian inti argumen.
+
+| Resep | Metafora di layar | Cocok untuk |
+|---|---|---|
+| `tower` | grafik normal yang titik terakhirnya menembus atap slide; kamera naik lalu mundur | pertumbuhan yang "tidak muat lagi", lonjakan |
+| `anchor` | perahu berjangkar; laut naik, rantai tetap, perahu tenggelam; lalu lepas | asumsi lama, bias, melepaskan cara lama |
+| `loop` | roda gigi, satu gigi menyala, roda kecil 2×, lingkaran umpan balik makin cepat | flywheel, otomatisasi, efek berantai |
+| `swarm` | satu titik menjadi ribuan yang mengalir + penghitung waktu nyata | skala, jaringan, tim besar, agen |
+| `dominoes` | domino 1,5× lebih besar tiap langkah; kamera terus mundur | efek majemuk, langkah kecil → hasil besar |
+| `calendar` | 365 hari; tiap hari selebar isinya; satu hari membuka berisi setahun | percepatan, "setahun dalam sehari" |
+| `lamp` | lentera menerangi kolam kecil; matahari terbit menerangi semua | wawasan, pengetahuan, kecerdasan |
+| `selectall` | ikon yang berlipat ganda; kotak seleksi; "Pilih Semua" | replikasi, ekspansi, pasar |
+| `aim` | dua garis beda 1°, sumbu jarak logaritmik; meleset 17 cm → ribuan AU | arah/tujuan, kesalahan kecil yang membesar |
+| `divide` | satu pemandangan dua nada, garis yang bisa diseret presenter | sebelum/sesudah, dua skenario |
+| `curve` | meluncur turun ke kaki kurva eksponensial, lalu menengadah ke dindingnya | rangkuman, "kita masih di awal" |
+
+**Tampilan film (`post`)** menambah bloom, halation, aberasi kromatik, kurva tone, dan grading warna per adegan (`film`, `dream`, `crisp`, `noir`, `neon`, `dawn`, atau objek kustom). Semuanya filter SVG/CSS di atas adegan, tanpa WebGL. Pemakaian yang baik: `film` di sampul dan penutup, `crisp` di grafik, `dream`/`dawn` di momen harapan, `noir` sekali untuk kilas balik.
+
+Catatan kejujuran: angka di `tower`, `calendar`, dan `swarm` harus berasal dari sumber. Bila hanya model atau ilustrasi, tulis `source: "Data ilustrasi"`.
+
 ## 4. Penghitung odometer
 Di resep `counter`, tambahkan `"style": "odometer"` (untuk semua item) atau di item tertentu. Setiap digit berputar seperti meteran mekanis dan berhenti satu per satu dengan sedikit pantulan. Paling bagus untuk angka ≤ 7 digit. Kombinasi favorit: `odometer` + `fx.burst` dengan `burstDelay` ≈ 2,1 detik.
 
@@ -111,6 +133,7 @@ Di resep `counter`, tambahkan `"style": "odometer"` (untuk semua item) atau di i
 - **Teknologi / startup:** `warp` ke bab masa depan, `textfx: scramble` di klaim utama, `glitch` sekali di slide "masalah", `cube` untuk "sisi lain".
 - **Cerita / edukasi / produk alam:** `cover` ridge + `lightleak`, `burn` di momen transformasi (misal: sangrai, perubahan), `liquid` untuk refleksi, `type` di kutipan.
 - **Motivasi / pidato:** `marquee` satu kata nilai inti di belakang statement, `marker` di kata kunci, `shatter` saat membongkar mitos, `burst` di penutup ajakan.
+- **Talk tentang masa depan / pertumbuhan / strategi (paket 4):** `tower` untuk data yang meledak → `anchor` untuk asumsi lama → `dominoes` atau `loop` untuk mekanismenya → `calendar` untuk percepatan → `aim` + `divide` untuk "arah itu penting" → `curve` sebagai rangkuman. Beri `post: "film"` di sampul dan penutup, `crisp` di grafik. Contoh lengkap: `assets/examples/eksponensial/deck.json` dan `examples/kisah-eksponensial` di repo.
 
 ## 6. Memeriksa efek (mode freeze)
 Transisi berlangsung kurang dari 2 detik, jadi sulit dinilai dari screenshot biasa. Tambahkan parameter URL untuk membekukan transisi di tengah jalan:
@@ -138,4 +161,6 @@ Contoh: `?freeze=sangrai,burn,0.45`. Ambil screenshot headless (lihat SKILL.md l
 - Letterbox 2.39:1, kilau lensa anamorfik, dan *god rays* (efek kamera sinematik): https://sbox.game/shy/cineshaders · https://www.manula.com/manuals/fxhome/hitfilm-pro/7/en/topic/lights-flares · https://framer.university/blog/how-to-create-an-animated-god-rays-effect-in-framer · efek live di canvas: https://web.dev/articles/manipulating-live-effects
 - **Paket efek 3** (orbs, iris, blinds, swap, zoomblur, wind, split, hexagon, diagonal, tvoff, slide) diturunkan dari keluarga gl-transitions *CircleCrop/circleopen*, *windowblinds*, *swap*, *CrossZoom*, *wind*, *HorizontalOpen*, *hexagonalize*, *directionalwipe*, *old_tv_lost_signal*, *Directional* (katalog di atas). Motif `orbs`, `bubbles`, dan palet `cendekia` diambil dari logo Cendekia Digital Global (navy `#166284`, biru `#2182b5`, biru langit `#60bbe8`).
 - Block reveal teks (Codrops, stagger/reveal): https://tympanus.net/codrops/2020/06/17/making-stagger-reveal-animations-for-text/
+- **Paket 4** (adegan cerita + `post`): idenya diambil dari presentasi WebGL "The Last Boring Slide" (adegan menara grafik, perahu berjangkar, roda umpan balik, kawanan agen, domino 1,5×, kalender, lentera, *select all*, sudut satu derajat, dua dunia, kurva "you are here", serta lapisan bloom/halation/aberasi/grading). Kodenya tidak disalin: setiap adegan ditulis ulang dari nol dengan Canvas 2D, CSS, dan filter SVG agar tetap satu file ringan dan mengikuti palet. Fakta fisika di contoh: domino bisa merobohkan domino ±1,5× lebih besar (eksperimen Lorne Whitehead, 1983); meleset = tan(sudut) × jarak.
+- Bloom dan aberasi kromatik dengan filter SVG (`feComponentTransfer` untuk ambang terang, `feGaussianBlur`, `feComposite arithmetic`, `feOffset` per kanal): https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feComponentTransfer · https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feComposite
 - FLIP / View Transitions (referensi bila nanti menambah "magic move"): https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/same-document-transitions
