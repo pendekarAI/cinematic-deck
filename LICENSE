@@ -1,58 +1,72 @@
 Cinematic Deck by Megabagus
 https://github.com/pendekarAI/cinematic-deck
 
+Required Notice: Copyright (c) 2026 Mega Bagus Herlambang (megabagus) (https://github.com/pendekarAI/cinematic-deck)
+
 RINGKASAN (Bahasa Indonesia, tidak mengikat; teks yang mengikat ada di bawah)
 
-- Kode (plugin/skills/cinematic-deck-by-megabagus/assets/engine.html,
-  scripts/, examples/**/custom.js, manifest plugin): MIT. Bebas dipakai,
-  diubah, dan dibagikan, termasuk untuk komersial, asal notice hak cipta di
-  file ini ikut.
-- Panduan dan prompt (semua file .md): CC BY-NC 4.0. Bebas dipakai, diubah,
-  dan dibagikan secara non-komersial dengan mencantumkan kredit.
-- Deck yang Anda buat dengan skill ini adalah milik Anda sepenuhnya, termasuk
-  deck komersial dan deck untuk klien (lihat bagian 3).
-- Font tidak disertakan di repo; deck memuatnya dari Google Fonts (SIL OFL 1.1).
+- TIDAK BOLEH DIPAKAI UNTUK KEPENTINGAN KOMERSIAL TANPA IZIN TERTULIS DARI
+  PEMILIK (Mega Bagus Herlambang). Ini berlaku untuk skill, kode, panduan, DAN
+  deck (file presentasi) yang dibuat dengan skill ini.
+- Boleh dipakai gratis untuk keperluan non-komersial: pribadi, belajar, riset,
+  hobi, pendidikan (sekolah, kampus, pelatihan tanpa bayaran), lembaga nirlaba,
+  dan instansi pemerintah, asal kredit dan file lisensi ini ikut disertakan.
+- Contoh pemakaian KOMERSIAL yang perlu izin: deck untuk klien atau pekerjaan
+  berbayar, presentasi penjualan/pitching/promosi perusahaan, pelatihan atau
+  kursus berbayar, menjual atau menyewakan deck/template, memasukkan skill atau
+  kodenya ke produk, layanan, atau aplikasi yang menghasilkan uang.
+- Izin komersial bisa diminta ke pemilik (lihat bagian 4).
 
 ------------------------------------------------------------------------------
 
-1. CODE — MIT License
+1. CODE — PolyForm Noncommercial License 1.0.0
 
-Copyright (c) 2026 Mega Bagus Herlambang (megabagus)
+The software in this repository — including
+plugin/skills/cinematic-deck-by-megabagus/assets/engine.html, the scripts in
+plugin/skills/cinematic-deck-by-megabagus/scripts/, examples/**/custom.js,
+the plugin manifests, and the engine code embedded in every presentation (deck)
+generated with it — is licensed under the PolyForm Noncommercial License 1.0.0.
+Full text: LICENSES/PolyForm-Noncommercial-1.0.0.txt and
+https://polyformproject.org/licenses/noncommercial/1.0.0
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Licensor: Mega Bagus Herlambang (megabagus)
 
 2. GUIDES AND PROMPTS — CC BY-NC 4.0
 
-All Markdown (.md) files in this repository are licensed under the Creative
-Commons Attribution-NonCommercial 4.0 International License. Full text:
+All Markdown (.md) files in this repository, and the gallery images in
+docs/galeri/, are licensed under the Creative Commons
+Attribution-NonCommercial 4.0 International License. Full text:
 LICENSES/CC-BY-NC-4.0.txt and https://creativecommons.org/licenses/by-nc/4.0/
 Attribution: "Cinematic Deck by Megabagus — https://github.com/pendekarAI/cinematic-deck"
 
-3. YOUR DECKS
+3. DECKS YOU MAKE
 
-Presentations you make with this skill (the generated HTML files, your deck.json
-and your own content) belong to you. You may use them for any purpose, including
-commercial work and client work, without attribution. The engine code embedded
-in each generated deck remains under the MIT license above; keeping this notice
-in the HTML file satisfies it.
+Each presentation generated with this skill contains the engine code, so it is
+covered by section 1. Your own content in a deck (your text, data, images,
+deck.json) remains yours. You may use generated decks for any noncommercial
+purpose permitted by the PolyForm Noncommercial License (personal use, study,
+research, hobby projects, and use by charitable, educational, public-research,
+public-safety, health or government organizations). Any commercial use of a
+generated deck — including client work, paid engagements, sales or marketing
+presentations for a business, paid courses or trainings, and selling or
+licensing decks or templates — requires a separate written commercial license
+from the licensor. Keep the copyright notice that the engine places in the
+HTML file.
 
-4. THIRD-PARTY
+4. COMMERCIAL LICENSE
+
+Commercial use of any part of this repository, or of decks generated with it,
+is not permitted without prior written permission from the licensor. To request
+a commercial license, open an issue at
+https://github.com/pendekarAI/cinematic-deck/issues (title: "Izin komersial" /
+"Commercial license") or contact the licensor via https://megabagus.id.
+
+5. PRIOR VERSIONS
+
+Commit 82bb251 (2026-11-26) was briefly published under the MIT license for
+code. All later versions are licensed only under the terms above.
+
+6. THIRD-PARTY
 
 Fonts (Unbounded, Geist, Geist Mono, Newsreader) are loaded at runtime from
 Google Fonts under the SIL Open Font License 1.1 (LICENSES/OFL-1.1.txt) and are

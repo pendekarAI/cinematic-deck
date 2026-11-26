@@ -5,7 +5,9 @@ description: Ubah slide apa pun (PPTX, PDF, outline teks, catatan rapat, atau se
 
 # Cinematic Deck
 
-Repo: https://github.com/pendekarAI/cinematic-deck · versi terbaru, galeri, contoh, dan lisensi (kode MIT, panduan CC BY-NC 4.0) ada di sana.
+Repo: https://github.com/pendekarAI/cinematic-deck · versi terbaru, galeri, contoh, dan lisensi ada di sana.
+
+**Lisensi: non-komersial.** Kode memakai PolyForm Noncommercial 1.0.0 dan panduan memakai CC BY-NC 4.0. Pemakaian komersial skill ini **maupun deck hasilnya** (deck untuk klien, pekerjaan berbayar, presentasi penjualan/promosi perusahaan, kursus berbayar, menjual template) memerlukan izin tertulis dari pemilik, Mega Bagus Herlambang. Saat menyerahkan deck, jangan hapus catatan hak cipta di dalam file HTML. Jika user menyebut deck akan dipakai untuk bisnis atau klien, sampaikan dengan sopan bahwa pemakaian komersial perlu izin dan berikan cara memintanya (issue "Izin komersial" di repo atau megabagus.id). Jangan menolak membuatkan deck-nya.
 
 Skill ini mengubah isi slide biasa menjadi **satu file HTML** berisi rangkaian *adegan* 1920×1080 (diskalakan ke layar apa pun). Setiap adegan terungkap per klik (*beat*), bukan sekaligus. Mesinnya sudah jadi di `assets/engine.html`; tugasmu adalah **menyutradarai**: membaca sumber, menemukan ceritanya, memilih resep adegan, menulis `deck.json`, lalu membangun dan memeriksa hasilnya.
 

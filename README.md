@@ -2,7 +2,7 @@
 
 **Ubah slide apa pun menjadi presentasi sinematik, dalam satu file HTML.**
 
-Kirim PPTX, PDF, outline, catatan rapat, atau cukup topiknya. Claude membaca isinya, menemukan ceritanya, lalu menyutradarai setiap slide menjadi *adegan*: sampul dengan seni latar bergerak, angka yang menghitung, grafik yang tumbuh lalu "jujur" berubah skala, partikel yang membentuk teks, dan transisi pecah kaca, terbakar, atau hiperspasi. Hasilnya satu file `.html` yang bisa dibuka di browser mana pun. Tidak perlu PowerPoint, tidak perlu internet (kecuali untuk font), dan tulisannya bisa diedit langsung di slide.
+Kirim PPTX, PDF, outline, catatan rapat, atau cukup topiknya. Claude membaca isinya, menemukan ceritanya, lalu menyutradarai setiap slide menjadi *adegan*: sampul dengan seni latar bergerak, angka yang menghitung, grafik yang tumbuh lalu "jujur" berubah skala, partikel yang membentuk teks, dan transisi pecah kaca, terbakar, atau hiperspasi. Hasilnya satu file `.html` yang bisa dibuka di browser mana pun. *Gratis untuk pemakaian non-komersial; pemakaian komersial perlu izin ([Lisensi](#lisensi)).* Tidak perlu PowerPoint, tidak perlu internet (kecuali untuk font), dan tulisannya bisa diedit langsung di slide.
 
 > [!IMPORTANT]
 > **Dibuat untuk Claude.** Claude Opus dan Sonnet bisa dipakai. Untuk hasil terbaik, set effort ke **high** (di Claude Code, ketik `/effort high`).
@@ -108,9 +108,25 @@ python plugin/skills/cinematic-deck-by-megabagus/scripts/build_deck.py examples/
 
 ## Lisensi
 
-- **Kode** (`engine.html`, `scripts/`, `custom.js`, manifest plugin): [MIT](LICENSES/MIT.txt).
-- **Panduan dan prompt** (semua file `.md`): [CC BY-NC 4.0](LICENSES/CC-BY-NC-4.0.txt). Deck yang Anda buat dengan skill ini, termasuk untuk klien atau komersial, sepenuhnya milik Anda.
-- Font dimuat dari Google Fonts (Unbounded, Geist, Geist Mono, Newsreader), berlisensi [SIL OFL 1.1](LICENSES/OFL-1.1.txt).
+> [!WARNING]
+> **Tidak boleh dipakai untuk kepentingan komersial tanpa izin tertulis dari pemilik.** Larangan ini berlaku untuk skill, kode, panduan, **dan deck yang dibuat dengan skill ini**.
+
+**Boleh, gratis:** pemakaian pribadi, belajar, riset, hobi, pendidikan non-berbayar, lembaga nirlaba, dan instansi pemerintah. Kredit dan file lisensi wajib ikut disertakan.
+
+**Perlu izin:**
+- deck untuk klien atau pekerjaan berbayar,
+- presentasi penjualan, pitching, atau promosi perusahaan,
+- pelatihan atau kursus berbayar,
+- menjual deck atau template,
+- memasukkan skill atau kodenya ke produk atau layanan berbayar.
+
+**Minta izin komersial:** buka [issue berjudul "Izin komersial"](https://github.com/pendekarAI/cinematic-deck/issues/new?title=Izin%20komersial), atau hubungi lewat [megabagus.id](https://megabagus.id).
+
+**Lisensi per bagian:**
+- **Kode** (`engine.html`, `scripts/`, `custom.js`, manifest plugin, dan engine yang tertanam di setiap deck): [PolyForm Noncommercial 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.txt).
+- **Panduan, prompt, dan gambar galeri** (semua file `.md`, `docs/galeri/`): [CC BY-NC 4.0](LICENSES/CC-BY-NC-4.0.txt).
+- **Isi milik Anda** di dalam deck (teks, data, gambar) tetap milik Anda.
+- **Font** dimuat dari Google Fonts (Unbounded, Geist, Geist Mono, Newsreader), berlisensi [SIL OFL 1.1](LICENSES/OFL-1.1.txt).
 
 Detail ada di [LICENSE](LICENSE). Teknik efek dipelajari dari sumber terbuka yang dicantumkan di [effects.md](plugin/skills/cinematic-deck-by-megabagus/references/effects.md#7-sumber-riset), lalu ditulis ulang.
 
